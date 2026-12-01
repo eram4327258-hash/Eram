@@ -1,4 +1,100 @@
 (() => {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  const soundToggle = document.getElementById("sound-toggle");
+
+  function ensureAudioContext() {
+    if (!soundEnabled || !AudioCtx) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new AudioCtx();
+      } catch (_) {
+        return null;
+      }
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone({ freq = 520, endFreq = null, duration = 0.045, type = "triangle", gainPeak = 0.045, delay = 0 }) {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+    }
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.015);
+  }
+
+  const sfx = {
+    tick() {
+      playTone({ freq: 680, endFreq: 520, duration: 0.025, type: "sine", gainPeak: 0.022 });
+    },
+    click() {
+      playTone({ freq: 440, endFreq: 620, duration: 0.055, type: "triangle", gainPeak: 0.05 });
+    },
+    nav() {
+      playTone({ freq: 520, endFreq: 740, duration: 0.045, type: "sine", gainPeak: 0.035 });
+    },
+    open() {
+      playTone({ freq: 360, endFreq: 540, duration: 0.06, type: "triangle", gainPeak: 0.045, delay: 0 });
+      playTone({ freq: 540, endFreq: 780, duration: 0.07, type: "sine", gainPeak: 0.035, delay: 0.045 });
+    },
+    close() {
+      playTone({ freq: 600, endFreq: 320, duration: 0.06, type: "sine", gainPeak: 0.035 });
+    },
+    boot() {
+      playTone({ freq: 220, endFreq: 440, duration: 0.08, type: "square", gainPeak: 0.03, delay: 0 });
+      playTone({ freq: 440, endFreq: 880, duration: 0.11, type: "square", gainPeak: 0.03, delay: 0.065 });
+    }
+  };
+
+  if (soundToggle) {
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggle.classList.toggle("is-muted", !soundEnabled);
+      soundToggle.textContent = soundEnabled ? "SFX: ON" : "SFX: OFF";
+      if (soundEnabled) {
+        ensureAudioContext();
+        sfx.nav();
+      }
+    });
+  }
+
+  document.querySelectorAll("a, button").forEach((el) => {
+    if (el.id === "sound-toggle" || el.id === "game-start" || el.id === "game-restart") return;
+    el.addEventListener("pointerenter", () => {
+      if (window.matchMedia("(hover: hover)").matches) {
+        sfx.tick();
+      }
+    }, { passive: true });
+    el.addEventListener("click", () => {
+      if (el.classList.contains("photo-card")) return;
+      if (el.closest(".nav")) sfx.nav();
+      else sfx.click();
+    });
+  });
+
   const progress = document.querySelector(".scroll-progress");
   const topbar = document.getElementById("topbar");
   const glow = document.querySelector(".cursor-glow");
@@ -93,13 +189,15 @@
     showPhotoAt(index);
     lightbox.classList.add("open");
     document.body.style.overflow = "hidden";
+    sfx.open();
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || !lightbox.classList.contains("open")) return;
     lightbox.classList.remove("open");
     document.body.style.overflow = "";
     currentPhotoIndex = -1;
+    sfx.close();
     if (lastFocusedCard && typeof lastFocusedCard.focus === "function") {
       try {
         lastFocusedCard.focus();
@@ -116,6 +214,7 @@
     if (prevBtn) {
       prevBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        sfx.nav();
         showPhotoAt(currentPhotoIndex - 1);
       });
     }
@@ -123,6 +222,7 @@
     if (nextBtn) {
       nextBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        sfx.nav();
         showPhotoAt(currentPhotoIndex + 1);
       });
     }
@@ -136,8 +236,13 @@
     document.addEventListener("keydown", (e) => {
       if (!lightbox.classList.contains("open")) return;
       if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowRight") showPhotoAt(currentPhotoIndex + 1);
-      else if (e.key === "ArrowLeft") showPhotoAt(currentPhotoIndex - 1);
+      else if (e.key === "ArrowRight") {
+        sfx.nav();
+        showPhotoAt(currentPhotoIndex + 1);
+      } else if (e.key === "ArrowLeft") {
+        sfx.nav();
+        showPhotoAt(currentPhotoIndex - 1);
+      }
     });
   }
 
@@ -149,10 +254,10 @@
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        img.style.transform = `scale(1.03) translate(${x * -6}px, ${y * -6}px)`;
+        img.style.transform = `translate3d(${x * -5}px, ${y * -5}px, 0)`;
       });
       el.addEventListener("pointerleave", () => {
-        img.style.transform = "";
+        img.style.transform = "translate3d(0, 0, 0)";
       });
     });
   }
@@ -217,6 +322,7 @@
   function launchGame(forceReload) {
     if (!gameFrame) return;
     const baseSrc = gameFrame.dataset.src || "game/index.html";
+    sfx.boot();
     triggerShutter();
 
     if (forceReload || !gameFrame.getAttribute("src")) {
@@ -257,7 +363,7 @@
       const r = rig.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
-      gameStage.style.transform = `rotateY(${nx * 4.5}deg) rotateX(${ny * -4.5}deg)`;
+      gameStage.style.transform = `rotateY(${nx * 4}deg) rotateX(${ny * -4}deg)`;
     });
 
     rig.addEventListener("pointerleave", () => {
