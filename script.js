@@ -4,6 +4,7 @@
 
   const progress = document.querySelector(".scroll-progress");
   const glow = document.querySelector(".cursor-glow");
+  const touchLayer = document.getElementById("touch-layer");
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
   const navLinks = Array.from(document.querySelectorAll(".nav a[data-nav]"));
@@ -75,6 +76,8 @@
       },
       click: () => tone({ freq: 620, endFreq: 310, duration: 0.045, type: "triangle", gain: 0.038 }),
       hoverTick: () => tone({ freq: 880, endFreq: 960, duration: 0.025, type: "sine", gain: 0.014 }),
+      drawerOpen: () => tone({ freq: 480, endFreq: 720, duration: 0.075, type: "sine", gain: 0.036 }),
+      drawerClose: () => tone({ freq: 640, endFreq: 380, duration: 0.065, type: "sine", gain: 0.03 }),
       openFrame: () => {
         tone({ freq: 440, endFreq: 660, duration: 0.09, type: "sine", gain: 0.045 });
         tone({ freq: 660, endFreq: 880, duration: 0.11, type: "triangle", gain: 0.03, delay: 0.05 });
@@ -92,7 +95,24 @@
     soundToggle.addEventListener("click", () => sfx.toggle());
   }
 
-  /* --- Scroll Progress, Active Nav & Noticeable Photo Motion --- */
+  /* --- Tactile Touch/Tap Ripple Across Every Interaction --- */
+  function spawnTouchRing(x, y, isArcade) {
+    if (!touchLayer || reducedMotion) return;
+    const ring = document.createElement("span");
+    ring.className = isArcade ? "touch-ring arcade" : "touch-ring";
+    ring.style.left = x + "px";
+    ring.style.top = y + "px";
+    touchLayer.appendChild(ring);
+    setTimeout(() => ring.remove(), 540);
+  }
+
+  window.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const inArcade = Boolean(e.target && e.target.closest && e.target.closest("#play"));
+    spawnTouchRing(e.clientX, e.clientY, inArcade);
+  }, { passive: true });
+
+  /* --- Scroll Progress, Active Nav & Smooth Photo Motion --- */
   const trackedSections = navLinks
     .map((link) => {
       const id = link.dataset.nav;
@@ -103,7 +123,7 @@
 
   const motionTargets = [
     ...Array.from(document.querySelectorAll("[data-parallax]")),
-    ...Array.from(document.querySelectorAll(".detail-image, .closing-bg"))
+    ...Array.from(document.querySelectorAll(".detail-image"))
   ].map((el, i) => ({
     el,
     img: el.querySelector("img"),
@@ -153,8 +173,8 @@
       const vh = window.innerHeight || 800;
       motionTargets.forEach((item) => {
         const rect = item.el.getBoundingClientRect();
-        const ratio = Math.min(1.25, Math.max(-1.25, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
-        item.tyScroll = ratio * -36;
+        const ratio = Math.min(1, Math.max(-1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
+        item.tyScroll = ratio * -24;
       });
     }
   }
@@ -194,8 +214,8 @@
         const r = item.el.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        item.tx = nx * -22;
-        item.tyHover = ny * -16;
+        item.tx = nx * -16;
+        item.tyHover = ny * -10;
       });
       item.el.addEventListener("pointerleave", () => {
         item.tx = 0;
@@ -212,8 +232,8 @@
         const r = entry.card.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        entry.tmX = nx * -14;
-        entry.tmY = ny * -14;
+        entry.tmX = nx * -12;
+        entry.tmY = ny * -12;
       });
       entry.card.addEventListener("pointerleave", () => {
         entry.hovered = false;
@@ -237,11 +257,11 @@
 
       motionTargets.forEach((item) => {
         if (!item.img) return;
-        const driftX = Math.sin(t * 0.55 + item.phase) * 7;
-        const driftY = Math.cos(t * 0.42 + item.phase) * 5;
+        const driftX = Math.sin(t * 0.55 + item.phase) * 5;
+        const driftY = Math.cos(t * 0.42 + item.phase) * 3.5;
         const targetX = item.tx + driftX;
         const targetY = item.tyScroll + item.tyHover + driftY;
-        const pulseScale = 1.14 + Math.sin(t * 0.48 + item.phase) * 0.025;
+        const pulseScale = 1.18 + Math.sin(t * 0.48 + item.phase) * 0.015;
         item.px += (targetX - item.px) * 0.11;
         item.py += (targetY - item.py) * 0.11;
         item.img.style.transform = `scale(${pulseScale.toFixed(3)}) translate3d(${item.px.toFixed(1)}px, ${item.py.toFixed(1)}px, 0)`;
@@ -249,12 +269,12 @@
 
       galleryCards.forEach((entry) => {
         if (!entry.img) return;
-        const idleX = entry.hovered ? 0 : Math.sin(t * 0.65 + entry.phase) * 4.5;
-        const idleY = entry.hovered ? 0 : Math.cos(t * 0.52 + entry.phase) * 3.5;
+        const idleX = entry.hovered ? 0 : Math.sin(t * 0.65 + entry.phase) * 4;
+        const idleY = entry.hovered ? 0 : Math.cos(t * 0.52 + entry.phase) * 3;
         entry.mx += ((entry.tmX + idleX) - entry.mx) * 0.12;
         entry.my += ((entry.tmY + idleY) - entry.my) * 0.12;
-        const scale = entry.hovered ? 1.16 : 1.08 + Math.sin(t * 0.6 + entry.phase) * 0.018;
-        const tilt = entry.hovered ? (entry.tmX * -0.04) : Math.sin(t * 0.4 + entry.phase) * 0.35;
+        const scale = entry.hovered ? 1.16 : 1.12 + Math.sin(t * 0.6 + entry.phase) * 0.012;
+        const tilt = entry.hovered ? (entry.tmX * -0.035) : Math.sin(t * 0.4 + entry.phase) * 0.25;
         entry.img.style.transform = `scale(${scale.toFixed(3)}) translate3d(${entry.mx.toFixed(1)}px, ${entry.my.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
       });
 
@@ -263,7 +283,7 @@
     requestAnimationFrame(animateFluid);
   }
 
-  /* --- Mobile Menu & Tactile Hover/Click Feedback --- */
+  /* --- Mobile Menu, Portrait Tap & Interest Drawers --- */
   if (menu && nav) {
     menu.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
@@ -279,7 +299,38 @@
     });
   }
 
-  document.querySelectorAll(".pill, .under-link, .interest-row").forEach((el) => {
+  const portraitCard = document.getElementById("portrait-card");
+  const portraitNote = document.getElementById("portrait-note");
+  if (portraitCard && portraitNote) {
+    const lines = [
+      "Usually looking for the next frame.",
+      "Rajshahi light hits different late afternoon.",
+      "Camera in one hand, problem set in the other."
+    ];
+    let lineIdx = 0;
+    portraitCard.addEventListener("click", () => {
+      lineIdx = (lineIdx + 1) % lines.length;
+      portraitNote.textContent = lines[lineIdx];
+      portraitCard.classList.remove("is-tapped");
+      void portraitCard.offsetWidth;
+      portraitCard.classList.add("is-tapped");
+      sfx.drawerOpen();
+    });
+  }
+
+  document.querySelectorAll(".interest-drawer-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(expanded));
+      if (expanded) {
+        sfx.drawerOpen();
+      } else {
+        sfx.drawerClose();
+      }
+    });
+  });
+
+  document.querySelectorAll(".pill, .under-link, a.interest-row").forEach((el) => {
     el.addEventListener("click", () => sfx.click(), { passive: true });
     if (finePointer) {
       el.addEventListener("pointerenter", () => sfx.hoverTick(), { passive: true });
