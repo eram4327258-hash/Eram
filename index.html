@@ -31,11 +31,11 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-bg" role="img" aria-label="A view across the river and green hills"></div>
+      <div class="hero-bg" data-scroll-parallax data-parallax-speed="0.18" role="img" aria-label="A view across the river and green hills"></div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
         <div class="hero-copy reveal visible">
-          <p class="eyebrow light"><i></i> A PERSONAL VISUAL JOURNAL</p>
+          <p class="eyebrow light" data-tap-pulse><i></i> A PERSONAL VISUAL JOURNAL</p>
           <h1>Hey, I'm<br><em>Eram.</em></h1>
           <p class="hero-intro">I collect moments, chase good light, get lost in games, maths, music and the occasional spontaneous plan.</p>
           <div class="hero-actions">
@@ -52,14 +52,17 @@
     </section>
 
     <section class="intro section-pad" id="about">
-      <div class="section-kicker reveal visible"><span>01</span> / A QUICK INTRO</div>
+      <div class="section-kicker reveal visible" data-tap-pulse><span>01</span> / A QUICK INTRO</div>
       <div class="intro-grid">
         <h2 class="reveal visible">Not just one<br>kind of <em>person.</em></h2>
         <div class="intro-text reveal visible" data-delay="120">
-          <div class="about-portrait">
+          <button type="button" class="about-portrait" id="portrait-btn" aria-label="Cycle profile portrait frame and note">
             <img src="assets/portrait.jpg" alt="Portrait of Eram">
-            <span><b>THE PERSON BEHIND THE LENS</b><small>Usually looking for the next frame.</small></span>
-          </div>
+            <span>
+              <b id="portrait-tag">THE PERSON BEHIND THE LENS</b>
+              <small id="portrait-note">Usually looking for the next frame.</small>
+            </span>
+          </button>
           <p>Some days you'll find me behind a camera. Other days I'm deep into a game, stuck on a maths problem, building a playlist or just hanging out.</p>
           <p>This is my little corner of the internet — a mix of things I make, things I like, and moments worth keeping.</p>
           <a class="under-link" href="#contact">Have something to say? <span>↗</span></a>
@@ -68,7 +71,7 @@
     </section>
 
     <section class="photo-feature" id="photography">
-      <div class="feature-image feature-tea" data-parallax>
+      <div class="feature-image feature-tea" data-parallax data-scroll-parallax data-parallax-speed="0.14">
         <img src="assets/tea-garden.jpg" alt="Green tea garden with tall trees" loading="lazy">
         <div class="image-wash"></div>
         <div class="feature-label"><span>01 — LAND &amp; LIGHT</span><b>Somewhere<br>in the green.</b></div>
@@ -82,33 +85,33 @@
     <section class="gallery-section section-pad">
       <div class="gallery-heading reveal visible">
         <div>
-          <div class="section-kicker"><span>02</span> / THROUGH MY LENS</div>
+          <div class="section-kicker" data-tap-pulse><span>02</span> / THROUGH MY LENS</div>
           <h2>Little pieces<br>of <em>everywhere.</em></h2>
         </div>
         <p>A few frames from days out, quiet corners and places that made me stop for a second.</p>
       </div>
       <div class="mosaic">
-        <button type="button" class="photo-card card-river reveal visible" data-full="assets/riverbank.jpg" aria-label="View riverbank photograph">
+        <button type="button" class="photo-card card-river reveal visible" data-scroll-parallax data-parallax-speed="0.06" data-full="assets/riverbank.jpg" aria-label="View riverbank photograph">
           <img src="assets/riverbank.jpg" alt="Green hillside above a rocky river" loading="lazy">
           <span class="photo-meta">01 <b>RIVERBANK</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-boat reveal visible" data-full="assets/boat-journey.jpg" aria-label="View boat journey photograph">
+        <button type="button" class="photo-card card-boat reveal visible" data-scroll-parallax data-parallax-speed="-0.06" data-full="assets/boat-journey.jpg" aria-label="View boat journey photograph">
           <img src="assets/boat-journey.jpg" alt="View from a wooden boat on turquoise water" loading="lazy">
           <span class="photo-meta">02 <b>ON THE WATER</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-lily reveal visible" data-full="assets/lily-pond.jpg" aria-label="View lily pond photograph">
+        <button type="button" class="photo-card card-lily reveal visible" data-scroll-parallax data-parallax-speed="0.07" data-full="assets/lily-pond.jpg" aria-label="View lily pond photograph">
           <img src="assets/lily-pond.jpg" alt="Pink water lily in a pond" loading="lazy">
           <span class="photo-meta">03 <b>QUIET WATERS</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-leaves reveal visible" data-full="assets/backlit-leaves.jpg" aria-label="View backlit leaves photograph">
+        <button type="button" class="photo-card card-leaves reveal visible" data-scroll-parallax data-parallax-speed="-0.05" data-full="assets/backlit-leaves.jpg" aria-label="View backlit leaves photograph">
           <img src="assets/backlit-leaves.jpg" alt="Sunlight shining through leaves" loading="lazy">
           <span class="photo-meta">04 <b>CHASING LIGHT</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-mountain reveal visible" data-full="assets/mountain-dusk.jpg" aria-label="View mountain dusk photograph">
+        <button type="button" class="photo-card card-mountain reveal visible" data-scroll-parallax data-parallax-speed="0.06" data-full="assets/mountain-dusk.jpg" aria-label="View mountain dusk photograph">
           <img src="assets/mountain-dusk.jpg" alt="Layered hills at dusk" loading="lazy">
           <span class="photo-meta">05 <b>LAST LIGHT</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-monkeys reveal visible" data-full="assets/monkeys-in-trees.jpg" aria-label="View monkeys in trees photograph">
+        <button type="button" class="photo-card card-monkeys reveal visible" data-scroll-parallax data-parallax-speed="-0.06" data-full="assets/monkeys-in-trees.jpg" aria-label="View monkeys in trees photograph">
           <img src="assets/monkeys-in-trees.jpg" alt="Monkeys among sunlit branches" loading="lazy">
           <span class="photo-meta">06 <b>UNEXPECTED COMPANY</b><i>↗</i></span>
         </button>
@@ -116,7 +119,7 @@
       <p class="gallery-footnote">ALL PHOTOGRAPHS SHOT BY ERAM · TAP ANY FRAME TO EXPAND</p>
     </section>
 
-    <section class="story-banner" data-parallax>
+    <section class="story-banner" data-parallax data-scroll-parallax data-parallax-speed="0.14">
       <img src="assets/sand-boats.jpg" alt="Workers and wooden boats along the river" loading="lazy">
       <div class="story-overlay"></div>
       <div class="story-content reveal visible">
@@ -127,18 +130,18 @@
     </section>
 
     <section class="details-strip">
-      <div class="detail-image">
+      <div class="detail-image" data-parallax data-scroll-parallax data-parallax-speed="0.09">
         <img src="assets/boat-workers.jpg" alt="A moment from the river" loading="lazy">
       </div>
       <div class="detail-copy reveal visible">
-        <div class="section-kicker"><span>03</span> / OUT THERE</div>
+        <div class="section-kicker" data-tap-pulse><span>03</span> / OUT THERE</div>
         <h2>More than<br>a <em>viewfinder.</em></h2>
         <p>I'm drawn to the little details — the colour of the water, the rhythm of a place, the people who give it character.</p>
       </div>
     </section>
 
     <section class="interests section-pad" id="interests">
-      <div class="section-kicker reveal visible"><span>04</span> / OFF-CAMERA</div>
+      <div class="section-kicker reveal visible" data-tap-pulse><span>04</span> / OFF-CAMERA</div>
       <div class="interests-head reveal visible">
         <h2>Other tabs<br>always <em>open.</em></h2>
         <p>My interests don't fit into one category. That's kind of the point.</p>
@@ -150,30 +153,30 @@
           <p>Worlds to explore, stories to get lost in — try my saw-blade run below.</p>
           <b>↓</b>
         </a>
-        <div class="interest-row reveal visible">
+        <button type="button" class="interest-row interest-btn reveal visible" data-note="SOLVED">
           <span>02</span>
           <h3>Mathematics</h3>
           <p>Patterns, puzzles and the satisfaction of a solution.</p>
-          <b>↗</b>
-        </div>
-        <div class="interest-row reveal visible">
+          <b>✦</b>
+        </button>
+        <button type="button" class="interest-row interest-btn reveal visible" data-note="ON REPEAT">
           <span>03</span>
           <h3>Music</h3>
           <p>A soundtrack for pretty much everything.</p>
-          <b>↗</b>
-        </div>
-        <div class="interest-row reveal visible">
+          <b>♪</b>
+        </button>
+        <button type="button" class="interest-row interest-btn reveal visible" data-note="OUT NOW">
           <span>04</span>
           <h3>Good company</h3>
           <p>Hanging out, spontaneous plans, real life.</p>
           <b>↗</b>
-        </div>
+        </button>
       </div>
     </section>
 
     <section class="play-section section-pad" id="play">
       <div class="play-stripe" aria-hidden="true"></div>
-      <div class="section-kicker reveal visible"><span>05</span> / ARCADE LAB</div>
+      <div class="section-kicker reveal visible" data-tap-pulse><span>05</span> / ARCADE LAB</div>
       <div class="play-head reveal visible">
         <h2>Dodge the <em>blades,</em><br>beat the clock.</h2>
         <p>A stark black-and-white survival build I made in Construct 3. Move with arrow keys, watch the saw blades, and stay alive as long as you can.</p>
@@ -230,10 +233,10 @@
     </section>
 
     <section class="closing" id="contact">
-      <div class="closing-bg"><img src="assets/backlit-leaves.jpg" alt="" loading="lazy"></div>
+      <div class="closing-bg" data-scroll-parallax data-parallax-speed="0.12"><img src="assets/backlit-leaves.jpg" alt="" loading="lazy"></div>
       <div class="closing-overlay"></div>
       <div class="closing-content reveal visible">
-        <p class="eyebrow light"><i></i> THAT'S A LITTLE ABOUT ME</p>
+        <p class="eyebrow light" data-tap-pulse><i></i> THAT'S A LITTLE ABOUT ME</p>
         <h2>Let's make<br><em>something</em><br>happen.</h2>
         <p>Got a project, an idea, or just want to talk? Drop a message.</p>
         <a class="pill pill-light" href="https://forms.gle/" target="_blank" rel="noreferrer">Open contact form <span>↗</span></a>
