@@ -18,7 +18,7 @@
     <a class="wordmark" href="#home">ERAM<span>.</span></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav">
-      <a href="#photography">Photography</a><a href="#about">About</a><a href="#interests">Interests</a><a href="#contact" class="nav-contact">Say hello <span>↗</span></a>
+      <a href="#photography">Photography</a><a href="#about">About</a><a href="#interests">Interests</a><a href="#play">Play</a><a href="#contact" class="nav-contact">Say hello <span>↗</span></a>
     </nav>
   </header>
 
@@ -82,6 +82,41 @@
         <div class="interest-row reveal"><span>02</span><h3>Mathematics</h3><p>Patterns, puzzles and the satisfaction of a solution.</p><b>↗</b></div>
         <div class="interest-row reveal"><span>03</span><h3>Music</h3><p>A soundtrack for pretty much everything.</p><b>↗</b></div>
         <div class="interest-row reveal"><span>04</span><h3>Good company</h3><p>Hanging out, spontaneous plans, real life.</p><b>↗</b></div>
+      </div>
+    </section>
+
+    <section class="play-section section-pad" id="play">
+      <div class="play-head reveal">
+        <div>
+          <div class="section-kicker"><span>05</span> / PLAYABLE BUILD</div>
+          <h2>Take a break,<br><em>play a bit.</em></h2>
+        </div>
+        <p>A small HTML game I built — drop the exported files into a <code>game/</code> folder next to <code>index.html</code>.</p>
+      </div>
+
+      <div class="game-cabinet reveal" data-delay="100">
+        <div class="game-bar">
+          <span class="game-status"><i></i> ARCADE STAGE · CONSTRUCT 3 BUILD</span>
+          <div class="game-actions">
+            <button type="button" class="game-btn" id="game-restart">Restart</button>
+            <button type="button" class="game-btn" id="game-fullscreen">Fullscreen</button>
+            <a class="game-btn" href="game/index.html" target="_blank" rel="noreferrer">Open tab ↗</a>
+          </div>
+        </div>
+        <div class="game-stage" id="game-stage">
+          <iframe
+            id="game-frame"
+            src="game/index.html"
+            title="Playable HTML game by Eram"
+            loading="lazy"
+            allow="autoplay; fullscreen; gamepad"
+            sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"
+          ></iframe>
+        </div>
+        <div class="game-footer">
+          <span>CLICK INSIDE THE FRAME TO FOCUS CONTROLS</span>
+          <span>PATH: GAME/INDEX.HTML</span>
+        </div>
       </div>
     </section>
 
