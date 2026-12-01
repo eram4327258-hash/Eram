@@ -82,7 +82,8 @@ button{font:inherit}
 .photo-feature{background:#29372d;padding:42px 4vw 38px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .feature-image{height:min(72vw,680px);min-height:440px;position:relative;overflow:hidden;box-shadow:0 24px 70px #101b1640;user-select:none;-webkit-user-select:none}
 .feature-image img,.story-banner>img,.detail-image img,.closing-bg img,.photo-card img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto;backface-visibility:hidden;will-change:transform}
-.feature-tea img{object-position:center 55%;transform:scale(1.12) translate3d(0,0,0)}
+[data-parallax] img{transform:translate3d(0,0,0) scale(1.08);transition:transform .08s linear}
+.feature-tea img{object-position:center 55%;transform:translate3d(0,0,0) scale(1.1)}
 .image-wash{position:absolute;inset:0;background:linear-gradient(90deg,#0c201b77,transparent 70%),linear-gradient(0deg,#0c201b55,transparent 55%)}
 .feature-label{position:absolute;left:7%;bottom:10%;color:#fff;display:flex;flex-direction:column;gap:16px;max-width:85%}
 .feature-label span{font:10px "DM Mono",monospace;letter-spacing:.14em}
@@ -226,7 +227,4 @@ footer .socials a:hover{color:#d7dfc4;transform:translateY(-1px)}
 .lightbox-prev{left:24px}
 .lightbox-next{right:24px}
 
-.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-
-@keyframes heroDrift{
-  from{transform:scale(1.08) translate3d(0,0,0)}
+.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cub
