@@ -33,7 +33,6 @@
           <p class="hero-intro">I collect moments, chase good light, get lost in games, maths, music and the occasional spontaneous plan.</p>
           <div class="hero-actions"><a class="pill pill-light" href="#photography">Explore my world <span>↓</span></a><a class="text-link light-link" href="#about">A little about me ↗</a></div>
         </div>
-
       </div>
       <div class="hero-bottom"><span>RAJSHAHI, BANGLADESH</span><span>SCROLL TO EXPLORE ↓</span><span>EST. CURIOUS</span></div>
     </section>
@@ -78,7 +77,7 @@
       <div class="section-kicker reveal"><span>04</span> / OFF-CAMERA</div>
       <div class="interests-head reveal"><h2>Other tabs<br>always <em>open.</em></h2><p>My interests don't fit into one category. That's kind of the point.</p></div>
       <div class="interest-list">
-        <div class="interest-row reveal"><span>01</span><h3>Gaming</h3><p>Worlds to explore, stories to get lost in.</p><b>↗</b></div>
+        <a class="interest-row reveal" href="#play"><span>01</span><h3>Gaming</h3><p>Worlds to explore, stories to get lost in — including one I built below.</p><b>↓</b></a>
         <div class="interest-row reveal"><span>02</span><h3>Mathematics</h3><p>Patterns, puzzles and the satisfaction of a solution.</p><b>↗</b></div>
         <div class="interest-row reveal"><span>03</span><h3>Music</h3><p>A soundtrack for pretty much everything.</p><b>↗</b></div>
         <div class="interest-row reveal"><span>04</span><h3>Good company</h3><p>Hanging out, spontaneous plans, real life.</p><b>↗</b></div>
@@ -86,49 +85,44 @@
     </section>
 
     <section class="play-section section-pad" id="play">
+      <div class="section-kicker reveal"><span>05</span> / SOMETHING I MADE</div>
       <div class="play-head reveal">
-        <div>
-          <div class="section-kicker"><span>05</span> / PLAYABLE BUILD</div>
-          <h2>Take a break,<br><em>play a bit.</em></h2>
-        </div>
-        <p>A small HTML game I built — drop the exported files into a <code>game/</code> folder next to <code>index.html</code>.</p>
+        <h2>Play a little<br><em>experiment.</em></h2>
+        <p>Between photos and late-night problem sets, I put together a small playable HTML game. Step in and try a run.</p>
       </div>
 
-      <div class="game-cabinet reveal" data-delay="100">
-        <div class="game-bar">
-          <span class="game-status"><i></i> ARCADE STAGE · CONSTRUCT 3 BUILD</span>
-          <div class="game-actions">
-            <button type="button" class="game-btn" id="game-restart">Restart</button>
-            <button type="button" class="game-btn" id="game-fullscreen">Fullscreen</button>
-            <a class="game-btn" href="game/index.html" target="_blank" rel="noreferrer">Open tab ↗</a>
-          </div>
-        </div>
-        <div class="game-stage" id="game-stage">
+      <figure class="play-plate reveal" data-delay="120">
+        <div class="play-viewport" id="game-stage">
           <iframe
             id="game-frame"
-            src="game/index.html"
+            data-src="game/index.html"
             title="Playable HTML game by Eram"
-            loading="lazy"
             allow="autoplay; fullscreen; gamepad"
             sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"
           ></iframe>
+
+          <div class="play-cover" id="game-cover">
+            <img src="assets/mountain-dusk.jpg" alt="" loading="lazy">
+            <div class="play-cover-wash"></div>
+            <div class="play-cover-content">
+              <span class="play-tag">INTERACTIVE BUILD · BROWSER EDITION</span>
+              <h3>Ready when<br>you <em>are.</em></h3>
+              <button type="button" class="pill pill-light" id="game-start">Start playing <span>▶</span></button>
+            </div>
+          </div>
         </div>
-        <div class="game-footer">
-          <span>CLICK INSIDE THE FRAME TO FOCUS CONTROLS</span>
-          <span>PATH: GAME/INDEX.HTML</span>
-        </div>
-      </div>
+
+        <figcaption class="play-caption">
+          <span>BUILT BY ERAM · CLICK INSIDE TO FOCUS CONTROLS</span>
+          <span class="play-controls">
+            <button type="button" class="text-action" id="game-restart">Restart ↺</button>
+            <button type="button" class="text-action" id="game-fullscreen">Fullscreen ↗</button>
+          </span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="closing" id="contact">
       <div class="closing-bg"><img src="assets/backlit-leaves.jpg" alt="" loading="lazy"></div><div class="closing-overlay"></div>
-      <div class="closing-content reveal"><p class="eyebrow light"><i></i> THAT'S A LITTLE ABOUT ME</p><h2>Let's make<br><em>something</em><br>happen.</h2><p>Got a project, an idea, or just want to talk? Drop a message.</p><a class="pill pill-light" href="https://forms.gle/" target="_blank" rel="noreferrer">Open contact form <span>↗</span></a><small>Replace this link with your Google Form URL to receive messages.</small></div>
-    </section>
-  </main>
-
-  <footer><a class="wordmark" href="#home">ERAM<span>.</span></a><p>MADE OF MOMENTS & CURIOSITY.</p><div class="socials"><a href="https://www.instagram.com/passive.eram/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://github.com/eram4327258-hash/Eram" target="_blank" rel="noreferrer">GITHUB ↗</a></div><span class="copyright">© 2026 ERAM</span></footer>
-
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photograph"><button class="lightbox-close" aria-label="Close image">×</button><img src="" alt="Expanded photograph"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+      <div class="closing-content reveal"><p class="eyebrow light
+                                            
