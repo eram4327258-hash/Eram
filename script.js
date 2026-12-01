@@ -16,3 +16,10 @@ function closeLightbox(){lightbox.classList.remove('open');document.body.style.o
 lightbox.addEventListener('click',e=>{if(e.target===lightbox||e.target.classList.contains('lightbox-close'))closeLightbox();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 if(matchMedia('(hover:hover) and (min-width:801px)').matches){document.querySelectorAll('[data-parallax]').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;const img=el.querySelector('img');if(img)img.style.transform=`scale(1.07) translate(${x*-9}px,${y*-9}px)`;});el.addEventListener('pointerleave',()=>{const img=el.querySelector('img');if(img)img.style.transform='';});});}
+
+const gameFrame=document.getElementById('game-frame');
+const gameStage=document.getElementById('game-stage');
+const gameRestart=document.getElementById('game-restart');
+const gameFullscreen=document.getElementById('game-fullscreen');
+if(gameRestart&&gameFrame){gameRestart.addEventListener('click',()=>{gameFrame.src='game/index.html?v='+Date.now();});}
+if(gameFullscreen&&gameStage){gameFullscreen.addEventListener('click',()=>{const target=gameStage.requestFullscreen?gameStage:gameFrame;if(target&&target.requestFullscreen)target.requestFullscreen().catch(()=>{});});}
