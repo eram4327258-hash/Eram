@@ -105,12 +105,15 @@
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  const heroSection = document.querySelector(".hero");
+  const heroBg = document.querySelector(".hero-bg");
+
   const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]"))
     .map((el) => ({
       el,
       img: el.querySelector("img"),
-      range: el.classList.contains("feature-tea") ? 18 : 14,
-      scale: el.classList.contains("feature-tea") ? 1.1 : 1.08
+      range: el.classList.contains("feature-tea") ? 28 : 22,
+      scale: el.classList.contains("feature-tea") ? 1 : 1.08
     }))
     .filter((item) => Boolean(item.img));
 
@@ -119,9 +122,19 @@
   function applyScrollParallax() {
     parallaxRaf = null;
     const vh = window.innerHeight || 1;
+
+    if (heroSection && heroBg) {
+      const heroRect = heroSection.getBoundingClientRect();
+      const heroHeight = Math.max(1, heroSection.offsetHeight);
+      const scrolledPast = Math.max(0, Math.min(1, -heroRect.top / heroHeight));
+      const heroOffsetY = scrolledPast * 44;
+      const heroScale = 1.1 + scrolledPast * 0.08;
+      heroBg.style.transform = `translate3d(0, ${heroOffsetY.toFixed(1)}px, 0) scale(${heroScale.toFixed(3)})`;
+    }
+
     for (const item of parallaxItems) {
       const rect = item.el.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > vh) continue;
+      if (rect.bottom < -100 || rect.top > vh + 100) continue;
       const progressRatio = (vh - rect.top) / (vh + rect.height);
       const centered = Math.max(-0.5, Math.min(0.5, progressRatio - 0.5));
       const offsetY = -centered * 2 * item.range;
