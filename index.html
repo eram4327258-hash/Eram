@@ -14,6 +14,7 @@
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="touch-layer" id="touch-layer" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="wordmark" href="#home">ERAM<span>.</span></a>
@@ -62,10 +63,13 @@
       <div class="intro-grid">
         <h2 class="reveal visible">Not just one<br>kind of <em>person.</em></h2>
         <div class="intro-text reveal visible" data-delay="120">
-          <div class="about-portrait">
+          <button type="button" class="about-portrait" id="portrait-card" aria-label="Cycle lens note">
             <img src="assets/portrait.jpg" alt="Portrait of Eram">
-            <span><b>THE PERSON BEHIND THE LENS</b><small>Usually looking for the next frame.</small></span>
-          </div>
+            <span>
+              <b>THE PERSON BEHIND THE LENS · TAP</b>
+              <small id="portrait-note">Usually looking for the next frame.</small>
+            </span>
+          </button>
           <p>Some days you'll find me behind a camera. Other days I'm deep into a game, stuck on a maths problem, building a playlist or just hanging out.</p>
           <p>This is my little corner of the internet — a mix of things I make, things I like, and moments worth keeping.</p>
           <a class="under-link" href="#contact">Have something to say? <span>↗</span></a>
@@ -147,33 +151,45 @@
       <div class="section-kicker reveal visible"><span>04</span> / OFF-CAMERA</div>
       <div class="interests-head reveal visible">
         <h2>Other tabs<br>always <em>open.</em></h2>
-        <p>My interests don't fit into one category. That's kind of the point.</p>
+        <p>Tap any row — my interests don't fit into one box.</p>
       </div>
       <div class="interest-list">
         <a class="interest-row reveal visible" href="#play">
           <span>01</span>
           <h3>Gaming</h3>
-          <p>Worlds to explore, stories to get lost in — try my saw-blade run below.</p>
+          <p>Worlds to explore, stories to get lost in — jump to my saw-blade run below.</p>
           <b>↓</b>
         </a>
-        <div class="interest-row reveal visible">
+
+        <button type="button" class="interest-row interest-drawer-btn reveal visible" aria-expanded="false">
           <span>02</span>
           <h3>Mathematics</h3>
-          <p>Patterns, puzzles and the satisfaction of a solution.</p>
-          <b>↗</b>
-        </div>
-        <div class="interest-row reveal visible">
+          <p>Patterns, puzzles and the click when a proof finally lines up.</p>
+          <b>+</b>
+          <span class="interest-note">
+            <span>QUICK NOTE:</span> If x² − 5x + 6 = 0 and x &gt; 2, x = <strong>3</strong>. Numbers stay honest even when nothing else does.
+          </span>
+        </button>
+
+        <button type="button" class="interest-row interest-drawer-btn reveal visible" aria-expanded="false">
           <span>03</span>
           <h3>Music</h3>
-          <p>A soundtrack for pretty much everything.</p>
-          <b>↗</b>
-        </div>
-        <div class="interest-row reveal visible">
+          <p>A soundtrack for late nights, walks, and editing frames.</p>
+          <b>+</b>
+          <span class="interest-note">
+            <span>ROTATION:</span> Lo-fi textures, moody indie, and clean instrumentals when I need focus without noise.
+          </span>
+        </button>
+
+        <button type="button" class="interest-row interest-drawer-btn reveal visible" aria-expanded="false">
           <span>04</span>
           <h3>Good company</h3>
           <p>Hanging out, spontaneous plans, real life.</p>
-          <b>↗</b>
-        </div>
+          <b>+</b>
+          <span class="interest-note">
+            <span>VIBE CHECK:</span> Best plans are rarely over-planned — just good conversation and zero rush.
+          </span>
+        </button>
       </div>
     </section>
 
@@ -212,7 +228,7 @@
               </div>
               <span class="splash-kicker">1-BIT SURVIVAL · ARROW KEYS + JUMP</span>
               <h3>Stay out of<br>the <em>saw's</em> way.</h3>
-              <button type="button" class="hazard-btn" id="game-start">
+              <button type="button" class="hazard-btn" id="game-start" data-ripple>
                 <span>Drop into run</span>
                 <b>▶</b>
               </button>
@@ -228,8 +244,8 @@
             <span id="game-clock">RUN 00:00</span>
           </div>
           <div class="hud-right">
-            <button type="button" class="hud-btn" id="game-restart">Restart ↺</button>
-            <button type="button" class="hud-btn" id="game-fullscreen">Fullscreen ↗</button>
+            <button type="button" class="hud-btn" id="game-restart" data-ripple>Restart ↺</button>
+            <button type="button" class="hud-btn" id="game-fullscreen" data-ripple>Fullscreen ↗</button>
           </div>
         </figcaption>
       </figure>
