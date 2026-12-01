@@ -92,7 +92,7 @@
     soundToggle.addEventListener("click", () => sfx.toggle());
   }
 
-  /* --- Scroll Progress, Active Nav & Smooth Parallax --- */
+  /* --- Scroll Progress, Active Nav & Noticeable Photo Motion --- */
   const trackedSections = navLinks
     .map((link) => {
       const id = link.dataset.nav;
@@ -101,13 +101,29 @@
     })
     .filter(Boolean);
 
-  const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]")).map((el) => ({
+  const motionTargets = [
+    ...Array.from(document.querySelectorAll("[data-parallax]")),
+    ...Array.from(document.querySelectorAll(".detail-image, .closing-bg"))
+  ].map((el, i) => ({
     el,
     img: el.querySelector("img"),
+    phase: i * 1.35,
     px: 0,
     py: 0,
     tx: 0,
-    ty: 0
+    tyScroll: 0,
+    tyHover: 0
+  }));
+
+  const galleryCards = Array.from(document.querySelectorAll(".photo-card")).map((card, i) => ({
+    card,
+    img: card.querySelector("img"),
+    phase: i * 0.9,
+    mx: 0,
+    my: 0,
+    tmX: 0,
+    tmY: 0,
+    hovered: false
   }));
 
   function updateScrollState() {
@@ -134,11 +150,11 @@
     }
 
     if (!reducedMotion) {
-      parallaxItems.forEach((item) => {
+      const vh = window.innerHeight || 800;
+      motionTargets.forEach((item) => {
         const rect = item.el.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const ratio = Math.min(1, Math.max(-1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
-        item.ty = ratio * -18;
+        const ratio = Math.min(1.25, Math.max(-1.25, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
+        item.tyScroll = ratio * -36;
       });
     }
   }
@@ -147,7 +163,7 @@
   window.addEventListener("resize", updateScrollState, { passive: true });
   updateScrollState();
 
-  /* --- Damped Cursor Glow & Pointer Parallax --- */
+  /* --- Damped Cursor Glow & Photo Motion Loop --- */
   let glowTargetX = -400;
   let glowTargetY = -400;
   let glowCurrentX = -400;
@@ -172,22 +188,46 @@
   }
 
   if (finePointer && !reducedMotion) {
-    parallaxItems.forEach((item) => {
+    motionTargets.forEach((item) => {
       if (!item.img) return;
       item.el.addEventListener("pointermove", (e) => {
         const r = item.el.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        item.tx = nx * -10;
+        item.tx = nx * -22;
+        item.tyHover = ny * -16;
       });
       item.el.addEventListener("pointerleave", () => {
         item.tx = 0;
+        item.tyHover = 0;
+      });
+    });
+
+    galleryCards.forEach((entry) => {
+      if (!entry.img) return;
+      entry.card.addEventListener("pointerenter", () => {
+        entry.hovered = true;
+      });
+      entry.card.addEventListener("pointermove", (e) => {
+        const r = entry.card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        entry.tmX = nx * -14;
+        entry.tmY = ny * -14;
+      });
+      entry.card.addEventListener("pointerleave", () => {
+        entry.hovered = false;
+        entry.tmX = 0;
+        entry.tmY = 0;
       });
     });
   }
 
   if (!reducedMotion) {
-    const animateFluid = () => {
+    const startTime = performance.now();
+    const animateFluid = (now) => {
+      const t = (now - startTime) * 0.001;
+
       if (glow && glowActive) {
         glowCurrentX += (glowTargetX - glowCurrentX) * 0.14;
         glowCurrentY += (glowTargetY - glowCurrentY) * 0.14;
@@ -195,11 +235,27 @@
         glow.style.top = glowCurrentY.toFixed(1) + "px";
       }
 
-      parallaxItems.forEach((item) => {
+      motionTargets.forEach((item) => {
         if (!item.img) return;
-        item.px += (item.tx - item.px) * 0.12;
-        item.py += (item.ty - item.py) * 0.12;
-        item.img.style.transform = `scale(1.09) translate3d(${item.px.toFixed(1)}px, ${item.py.toFixed(1)}px, 0)`;
+        const driftX = Math.sin(t * 0.55 + item.phase) * 7;
+        const driftY = Math.cos(t * 0.42 + item.phase) * 5;
+        const targetX = item.tx + driftX;
+        const targetY = item.tyScroll + item.tyHover + driftY;
+        const pulseScale = 1.14 + Math.sin(t * 0.48 + item.phase) * 0.025;
+        item.px += (targetX - item.px) * 0.11;
+        item.py += (targetY - item.py) * 0.11;
+        item.img.style.transform = `scale(${pulseScale.toFixed(3)}) translate3d(${item.px.toFixed(1)}px, ${item.py.toFixed(1)}px, 0)`;
+      });
+
+      galleryCards.forEach((entry) => {
+        if (!entry.img) return;
+        const idleX = entry.hovered ? 0 : Math.sin(t * 0.65 + entry.phase) * 4.5;
+        const idleY = entry.hovered ? 0 : Math.cos(t * 0.52 + entry.phase) * 3.5;
+        entry.mx += ((entry.tmX + idleX) - entry.mx) * 0.12;
+        entry.my += ((entry.tmY + idleY) - entry.my) * 0.12;
+        const scale = entry.hovered ? 1.16 : 1.08 + Math.sin(t * 0.6 + entry.phase) * 0.018;
+        const tilt = entry.hovered ? (entry.tmX * -0.04) : Math.sin(t * 0.4 + entry.phase) * 0.35;
+        entry.img.style.transform = `scale(${scale.toFixed(3)}) translate3d(${entry.mx.toFixed(1)}px, ${entry.my.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
       });
 
       requestAnimationFrame(animateFluid);
