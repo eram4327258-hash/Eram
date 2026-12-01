@@ -15,17 +15,17 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <a class="wordmark" href="#home">ERAM<span>.</span></a>
     <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span>
     </button>
     <nav class="nav" aria-label="Primary">
-      <a href="#photography">Photography</a>
-      <a href="#about">About</a>
-      <a href="#interests">Interests</a>
-      <a href="#play">Play</a>
-      <a href="#contact" class="nav-contact">Say hello <span>↗</span></a>
+      <a href="#photography" data-nav="photography">Photography</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#interests" data-nav="interests">Interests</a>
+      <a href="#play" data-nav="play">Play</a>
+      <a href="#contact" class="nav-contact" data-nav="contact">Say hello <span>↗</span></a>
     </nav>
   </header>
 
@@ -113,7 +113,7 @@
           <span class="photo-meta">06 <b>UNEXPECTED COMPANY</b><i>↗</i></span>
         </button>
       </div>
-      <p class="gallery-footnote">ALL PHOTOGRAPHS SHOT BY ERAM · TAP ANY FRAME TO EXPAND</p>
+      <p class="gallery-footnote">ALL PHOTOGRAPHS SHOT BY ERAM · TAP ANY FRAME TO EXPAND · ← → TO CYCLE IN VIEWER</p>
     </section>
 
     <section class="story-banner" data-parallax>
@@ -154,19 +154,19 @@
           <span>02</span>
           <h3>Mathematics</h3>
           <p>Patterns, puzzles and the satisfaction of a solution.</p>
-          <b>↗</b>
+          <b>·</b>
         </div>
         <div class="interest-row reveal visible">
           <span>03</span>
           <h3>Music</h3>
           <p>A soundtrack for pretty much everything.</p>
-          <b>↗</b>
+          <b>·</b>
         </div>
         <div class="interest-row reveal visible">
           <span>04</span>
           <h3>Good company</h3>
           <p>Hanging out, spontaneous plans, real life.</p>
-          <b>↗</b>
+          <b>·</b>
         </div>
       </div>
     </section>
@@ -220,6 +220,8 @@
             <span id="game-status-text">STANDBY · READY TO LAUNCH</span>
             <span class="hud-sep">/</span>
             <span id="game-clock">RUN 00:00</span>
+            <span class="hud-sep" id="game-best-sep" hidden>/</span>
+            <span id="game-best" hidden>BEST 00:00</span>
           </div>
           <div class="hud-right">
             <button type="button" class="hud-btn" id="game-restart">Restart ↺</button>
@@ -254,7 +256,15 @@
 
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photograph">
     <button type="button" class="lightbox-close" aria-label="Close image">×</button>
-    <img src="" alt="Expanded photograph">
+    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photograph">‹</button>
+    <figure class="lightbox-stage">
+      <img src="" alt="Expanded photograph">
+      <figcaption class="lightbox-caption">
+        <span class="lightbox-counter">01 / 06</span>
+        <span class="lightbox-title"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photograph">›</button>
   </div>
 
   <script src="script.js"></script>
