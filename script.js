@@ -3,14 +3,41 @@
   const glow = document.querySelector(".cursor-glow");
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
+  const scrollParallaxEls = Array.from(document.querySelectorAll("[data-scroll-parallax]"));
 
+  function updateScrollParallax() {
+    const vh = window.innerHeight || 800;
+    scrollParallaxEls.forEach((el) => {
+      const speed = parseFloat(el.dataset.parallaxSpeed || "0.1");
+      const rect = el.getBoundingClientRect();
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const shiftY = Math.max(-44, Math.min(44, -centerOffset * speed * 140));
+      const target = el.tagName === "IMG" || el.classList.contains("hero-bg")
+        ? el
+        : el.querySelector("img");
+      if (target) {
+        target.style.setProperty("--py", shiftY.toFixed(1) + "px");
+      }
+    });
+  }
+
+  let ticking = false;
   function onScroll() {
-    if (!progress) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    }
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateScrollParallax();
+        ticking = false;
+      });
+    }
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateScrollParallax, { passive: true });
   onScroll();
 
   if (glow && window.matchMedia("(hover: hover)").matches) {
@@ -39,6 +66,104 @@
 
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
 
+  // Tap pulse on eyebrows & kickers
+  document.querySelectorAll("[data-tap-pulse]").forEach((el) => {
+    el.addEventListener("click", () => {
+      el.classList.remove("pinged");
+      void el.offsetWidth;
+      el.classList.add("pinged");
+      setTimeout(() => el.classList.remove("pinged"), 320);
+    });
+  });
+
+  // Interactive profile portrait cycle on click/tap
+  const portraitBtn = document.getElementById("portrait-btn");
+  const portraitTag = document.getElementById("portrait-tag");
+  const portraitNote = document.getElementById("portrait-note");
+  if (portraitBtn && portraitTag && portraitNote) {
+    const states = [
+      {
+        cls: "",
+        tag: "THE PERSON BEHIND THE LENS",
+        note: "Usually looking for the next frame."
+      },
+      {
+        cls: "alt-a",
+        tag: "FUJIFILM X-M5 · STILLS ONLY",
+        note: "Chasing light in Rajshahi."
+      },
+      {
+        cls: "alt-b",
+        tag: "1-BIT ARCADE BUILDER",
+        note: "Dodging saw blades past midnight."
+      }
+    ];
+    let idx = 0;
+    portraitBtn.addEventListener("click", () => {
+      idx = (idx + 1) % states.length;
+      const next = states[idx];
+      portraitBtn.classList.remove("alt-a", "alt-b", "pop");
+      if (next.cls) portraitBtn.classList.add(next.cls);
+      void portraitBtn.offsetWidth;
+      portraitBtn.classList.add("pop");
+      portraitTag.textContent = next.tag;
+      portraitNote.textContent = next.note;
+      setTimeout(() => portraitBtn.classList.remove("pop"), 280);
+    });
+  }
+
+  // Interactive interest rows (02-04)
+  document.querySelectorAll(".interest-btn").forEach((btn) => {
+    const baseLabel = btn.dataset.note || "PINNED";
+    let timer = null;
+    btn.addEventListener("click", () => {
+      const badge = btn.querySelector("b");
+      btn.classList.add("active-note");
+      if (badge) badge.textContent = baseLabel;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove("active-note");
+        if (badge) {
+          if (btn.querySelector("h3")?.textContent === "Mathematics") badge.textContent = "✦";
+          else if (btn.querySelector("h3")?.textContent === "Music") badge.textContent = "♪";
+          else badge.textContent = "↗";
+        }
+      }, 1300);
+    });
+  });
+
+  // Click/tap parallax nudge on photo cards & parallax containers
+  document.querySelectorAll(".photo-card").forEach((card) => {
+    const img = card.querySelector("img");
+    card.addEventListener("pointerdown", (e) => {
+      if (!img) return;
+      const rect = card.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      img.style.setProperty("--px", (nx * -18).toFixed(1) + "px");
+      img.style.setProperty("--py", (ny * -18).toFixed(1) + "px");
+    }, { passive: true });
+  });
+
+  document.querySelectorAll("[data-parallax]").forEach((el) => {
+    const img = el.querySelector("img");
+    if (!img) return;
+    if (window.matchMedia("(hover: hover) and (min-width: 801px)").matches) {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        img.style.setProperty("--px", (x * -16).toFixed(1) + "px");
+      });
+    }
+    el.addEventListener("pointerdown", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      img.style.setProperty("--px", (x * -22).toFixed(1) + "px");
+    }, { passive: true });
+  });
+
+  // Lightbox
   const lightbox = document.querySelector(".lightbox");
   const lightboxImg = lightbox ? lightbox.querySelector("img") : null;
   if (lightbox && lightboxImg) {
@@ -70,22 +195,7 @@
     });
   }
 
-  if (window.matchMedia("(hover: hover) and (min-width: 801px)").matches) {
-    document.querySelectorAll("[data-parallax]").forEach((el) => {
-      const img = el.querySelector("img");
-      if (!img) return;
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        img.style.transform = `scale(1.07) translate(${x * -9}px, ${y * -9}px)`;
-      });
-      el.addEventListener("pointerleave", () => {
-        img.style.transform = "";
-      });
-    });
-  }
-
+  // Arcade Lab
   const rig = document.getElementById("play-rig");
   const gameFrame = document.getElementById("game-frame");
   const gameStage = document.getElementById("game-stage");
