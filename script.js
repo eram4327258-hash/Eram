@@ -62,7 +62,6 @@
     syncButton();
 
     return {
-      isEnabled: () => enabled,
       toggle: () => {
         enabled = !enabled;
         try {
@@ -95,7 +94,7 @@
     soundToggle.addEventListener("click", () => sfx.toggle());
   }
 
-  /* --- Subtle Action Ripple (Only on Explicit [data-ripple] Triggers) --- */
+  /* --- Subtle Action Ripple --- */
   function spawnActionRipple(x, y, isArcade) {
     if (!touchLayer || reducedMotion) return;
     const ring = document.createElement("span");
@@ -109,8 +108,7 @@
   document.querySelectorAll("[data-ripple]").forEach((el) => {
     el.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
-      const isArcade = Boolean(el.closest && el.closest("#play"));
-      spawnActionRipple(e.clientX, e.clientY, isArcade);
+      spawnActionRipple(e.clientX, e.clientY, Boolean(el.closest && el.closest("#play")));
     }, { passive: true });
   });
 
@@ -176,7 +174,7 @@
       motionTargets.forEach((item) => {
         const rect = item.el.getBoundingClientRect();
         const ratio = Math.min(1, Math.max(-1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
-        item.tyScroll = ratio * -24;
+        item.tyScroll = ratio * -20;
       });
     }
   }
@@ -216,8 +214,8 @@
         const r = item.el.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        item.tx = nx * -16;
-        item.tyHover = ny * -10;
+        item.tx = nx * -14;
+        item.tyHover = ny * -8;
       });
       item.el.addEventListener("pointerleave", () => {
         item.tx = 0;
@@ -234,8 +232,8 @@
         const r = entry.card.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        entry.tmX = nx * -12;
-        entry.tmY = ny * -12;
+        entry.tmX = nx * -10;
+        entry.tmY = ny * -10;
       });
       entry.card.addEventListener("pointerleave", () => {
         entry.hovered = false;
@@ -259,11 +257,11 @@
 
       motionTargets.forEach((item) => {
         if (!item.img) return;
-        const driftX = Math.sin(t * 0.55 + item.phase) * 5;
-        const driftY = Math.cos(t * 0.42 + item.phase) * 3.5;
+        const driftX = Math.sin(t * 0.55 + item.phase) * 4;
+        const driftY = Math.cos(t * 0.42 + item.phase) * 3;
         const targetX = item.tx + driftX;
         const targetY = item.tyScroll + item.tyHover + driftY;
-        const pulseScale = 1.18 + Math.sin(t * 0.48 + item.phase) * 0.015;
+        const pulseScale = 1.16 + Math.sin(t * 0.48 + item.phase) * 0.012;
         item.px += (targetX - item.px) * 0.11;
         item.py += (targetY - item.py) * 0.11;
         item.img.style.transform = `scale(${pulseScale.toFixed(3)}) translate3d(${item.px.toFixed(1)}px, ${item.py.toFixed(1)}px, 0)`;
@@ -271,12 +269,12 @@
 
       galleryCards.forEach((entry) => {
         if (!entry.img) return;
-        const idleX = entry.hovered ? 0 : Math.sin(t * 0.65 + entry.phase) * 4;
-        const idleY = entry.hovered ? 0 : Math.cos(t * 0.52 + entry.phase) * 3;
+        const idleX = entry.hovered ? 0 : Math.sin(t * 0.65 + entry.phase) * 3;
+        const idleY = entry.hovered ? 0 : Math.cos(t * 0.52 + entry.phase) * 2.5;
         entry.mx += ((entry.tmX + idleX) - entry.mx) * 0.12;
         entry.my += ((entry.tmY + idleY) - entry.my) * 0.12;
-        const scale = entry.hovered ? 1.16 : 1.12 + Math.sin(t * 0.6 + entry.phase) * 0.012;
-        const tilt = entry.hovered ? (entry.tmX * -0.035) : Math.sin(t * 0.4 + entry.phase) * 0.25;
+        const scale = entry.hovered ? 1.15 : 1.12 + Math.sin(t * 0.6 + entry.phase) * 0.01;
+        const tilt = entry.hovered ? (entry.tmX * -0.03) : Math.sin(t * 0.4 + entry.phase) * 0.2;
         entry.img.style.transform = `scale(${scale.toFixed(3)}) translate3d(${entry.mx.toFixed(1)}px, ${entry.my.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
       });
 
@@ -377,6 +375,9 @@
   const lightbox = document.querySelector(".lightbox");
   const lightboxImg = lightbox ? lightbox.querySelector("img") : null;
   if (lightbox && lightboxImg) {
+    lightbox.hidden = true;
+    lightbox.classList.remove("open");
+
     document.querySelectorAll(".photo-card").forEach((card) => {
       card.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -395,15 +396,14 @@
     });
 
     const closeLightbox = () => {
-      if (!lightbox.classList.contains("open")) return;
+      if (!lightbox.classList.contains("open")) {
+        lightbox.hidden = true;
+        return;
+      }
       lightbox.classList.remove("open");
+      lightbox.hidden = true;
       document.body.style.overflow = "";
       sfx.closeFrame();
-      setTimeout(() => {
-        if (!lightbox.classList.contains("open")) {
-          lightbox.hidden = true;
-        }
-      }, 320);
     };
 
     lightbox.addEventListener("click", (e) => {
@@ -518,4 +518,3 @@
     });
   }
 })();
-    
