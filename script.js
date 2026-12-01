@@ -101,7 +101,7 @@
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
   const navLinks = Array.from(document.querySelectorAll(".nav a[data-nav]"));
-  const trackedSections = ["photography", "about", "interests", "play", "contact"]
+  const trackedSections = ["about", "gallery", "interests", "play", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -113,8 +113,8 @@
     .map((el) => ({
       el,
       img: el.querySelector("img"),
-      range: el.classList.contains("feature-tea") ? 42 : 34,
-      scale: el.classList.contains("feature-tea") ? 1.12 : 1.1
+      range: 36,
+      scale: 1.1
     }))
     .filter((item) => Boolean(item.img));
 
@@ -128,14 +128,14 @@
       const heroRect = heroSection.getBoundingClientRect();
       const heroHeight = Math.max(1, heroSection.offsetHeight);
       const scrolledPast = Math.max(0, Math.min(1, -heroRect.top / heroHeight));
-      const heroOffsetY = scrolledPast * 85;
-      const heroScale = 1.12 + scrolledPast * 0.12;
-      const blurPx = 4 + scrolledPast * 4.5;
+      const heroOffsetY = scrolledPast * 110;
+      const heroScale = 1.12 + scrolledPast * 0.16;
+      const blurPx = 4 + scrolledPast * 6;
       heroBg.style.transform = `translate3d(0, ${heroOffsetY.toFixed(1)}px, 0) scale(${heroScale.toFixed(3)})`;
-      heroBg.style.filter = `blur(${blurPx.toFixed(1)}px) saturate(${(0.88 + scrolledPast * 0.16).toFixed(2)})`;
+      heroBg.style.filter = `blur(${blurPx.toFixed(1)}px) saturate(${(0.88 + scrolledPast * 0.22).toFixed(2)})`;
       if (heroCopy) {
-        const copyShiftY = scrolledPast * -36;
-        const copyOpacity = Math.max(0.15, 1 - scrolledPast * 0.78);
+        const copyShiftY = scrolledPast * -48;
+        const copyOpacity = Math.max(0.1, 1 - scrolledPast * 0.85);
         heroCopy.style.transform = `translate3d(0, ${copyShiftY.toFixed(1)}px, 0)`;
         heroCopy.style.opacity = copyOpacity.toFixed(2);
       }
