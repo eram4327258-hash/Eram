@@ -95,22 +95,24 @@
     soundToggle.addEventListener("click", () => sfx.toggle());
   }
 
-  /* --- Tactile Touch/Tap Ripple Across Every Interaction --- */
-  function spawnTouchRing(x, y, isArcade) {
+  /* --- Subtle Action Ripple (Only on Explicit [data-ripple] Triggers) --- */
+  function spawnActionRipple(x, y, isArcade) {
     if (!touchLayer || reducedMotion) return;
     const ring = document.createElement("span");
     ring.className = isArcade ? "touch-ring arcade" : "touch-ring";
     ring.style.left = x + "px";
     ring.style.top = y + "px";
     touchLayer.appendChild(ring);
-    setTimeout(() => ring.remove(), 540);
+    setTimeout(() => ring.remove(), 440);
   }
 
-  window.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 && e.pointerType === "mouse") return;
-    const inArcade = Boolean(e.target && e.target.closest && e.target.closest("#play"));
-    spawnTouchRing(e.clientX, e.clientY, inArcade);
-  }, { passive: true });
+  document.querySelectorAll("[data-ripple]").forEach((el) => {
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const isArcade = Boolean(el.closest && el.closest("#play"));
+      spawnActionRipple(e.clientX, e.clientY, isArcade);
+    }, { passive: true });
+  });
 
   /* --- Scroll Progress, Active Nav & Smooth Photo Motion --- */
   const trackedSections = navLinks
@@ -376,6 +378,11 @@
   const lightboxImg = lightbox ? lightbox.querySelector("img") : null;
   if (lightbox && lightboxImg) {
     document.querySelectorAll(".photo-card").forEach((card) => {
+      card.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        spawnActionRipple(e.clientX, e.clientY, false);
+      }, { passive: true });
+
       card.addEventListener("click", () => {
         lightboxImg.src = card.dataset.full || "";
         const img = card.querySelector("img");
