@@ -101,6 +101,14 @@
   let secondsElapsed = 0;
   let isLive = false;
 
+  function pingDot() {
+    if (!gameDot) return;
+    gameDot.classList.remove("ping");
+    void gameDot.offsetWidth;
+    gameDot.classList.add("ping");
+    setTimeout(() => gameDot && gameDot.classList.remove("ping"), 220);
+  }
+
   function formatTime(sec) {
     const m = String(Math.floor(sec / 60)).padStart(2, "0");
     const s = String(sec % 60).padStart(2, "0");
@@ -128,6 +136,7 @@
   function launchGame(forceReload) {
     if (!gameFrame) return;
     const baseSrc = gameFrame.dataset.src || "game/index.html";
+    pingDot();
     triggerShutter();
 
     if (forceReload || !gameFrame.getAttribute("src")) {
@@ -137,6 +146,7 @@
     if (gameCover) gameCover.classList.add("hidden");
     if (gameStage) {
       gameStage.classList.add("is-live");
+      gameStage.classList.remove("touch-press");
       gameStage.style.transform = "";
     }
     if (gameDot) gameDot.classList.add("live");
@@ -150,17 +160,31 @@
     } catch (_) {}
   }
 
-  if (rig && gameStage && window.matchMedia("(hover: hover) and (min-width: 801px)").matches) {
-    rig.addEventListener("pointermove", (e) => {
-      if (isLive || document.fullscreenElement) return;
-      const r = rig.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      gameStage.style.transform = `rotateY(${nx * 4.5}deg) rotateX(${ny * -4.5}deg)`;
-    });
+  if (rig && gameStage) {
+    const canHoverTilt = window.matchMedia("(hover: hover) and (min-width: 801px)").matches;
+    if (canHoverTilt) {
+      rig.addEventListener("pointermove", (e) => {
+        if (isLive || document.fullscreenElement) return;
+        const r = rig.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        gameStage.style.transform = `rotateY(${nx * 4.5}deg) rotateX(${ny * -4.5}deg)`;
+      });
 
-    rig.addEventListener("pointerleave", () => {
-      gameStage.style.transform = "";
+      rig.addEventListener("pointerleave", () => {
+        gameStage.style.transform = "";
+      });
+    }
+
+    gameStage.addEventListener("pointerdown", () => {
+      if (isLive || document.fullscreenElement) return;
+      gameStage.classList.add("touch-press");
+    }, { passive: true });
+
+    ["pointerup", "pointercancel", "pointerleave"].forEach((evt) => {
+      gameStage.addEventListener(evt, () => {
+        gameStage.classList.remove("touch-press");
+      }, { passive: true });
     });
   }
 
@@ -174,6 +198,7 @@
 
   if (gameFullscreen && gameStage) {
     gameFullscreen.addEventListener("click", () => {
+      pingDot();
       if (!isLive) launchGame(false);
       const target = gameStage.requestFullscreen ? gameStage : gameFrame;
       if (target && target.requestFullscreen) {
