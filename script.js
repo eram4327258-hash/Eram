@@ -105,6 +105,27 @@
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  const scrollParallaxItems = Array.from(document.querySelectorAll("[data-parallax]")).map((el) => ({
+    el,
+    img: el.querySelector("img"),
+    hoverX: 0,
+    hoverY: 0
+  })).filter((item) => Boolean(item.img));
+
+  function renderParallax() {
+    const vh = window.innerHeight || 1;
+    for (const item of scrollParallaxItems) {
+      const rect = item.el.getBoundingClientRect();
+      const progressRatio = (vh - rect.top) / (vh + rect.height);
+      const clamped = Math.max(0, Math.min(1, progressRatio));
+      const scrollOffsetY = (clamped - 0.5) * 44;
+      const baseScale = item.el.classList.contains("feature-tea") ? 1.12 : 1.06;
+      const tx = item.hoverX;
+      const ty = scrollOffsetY + item.hoverY;
+      item.img.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${baseScale})`;
+    }
+  }
+
   function updateScrollState() {
     const scrollY = window.scrollY;
     if (progress) {
@@ -114,6 +135,7 @@
     if (topbar) {
       topbar.classList.toggle("is-scrolled", scrollY > 48);
     }
+    renderParallax();
     if (navLinks.length && trackedSections.length) {
       const marker = scrollY + window.innerHeight * 0.35;
       let activeId = "";
@@ -247,17 +269,19 @@
   }
 
   if (window.matchMedia("(hover: hover) and (min-width: 801px)").matches) {
-    document.querySelectorAll("[data-parallax]").forEach((el) => {
-      const img = el.querySelector("img");
-      if (!img) return;
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
+    scrollParallaxItems.forEach((item) => {
+      item.el.addEventListener("pointermove", (e) => {
+        const r = item.el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        img.style.transform = `translate3d(${x * -5}px, ${y * -5}px, 0)`;
+        item.hoverX = x * -6;
+        item.hoverY = y * -6;
+        renderParallax();
       });
-      el.addEventListener("pointerleave", () => {
-        img.style.transform = "translate3d(0, 0, 0)";
+      item.el.addEventListener("pointerleave", () => {
+        item.hoverX = 0;
+        item.hoverY = 0;
+        renderParallax();
       });
     });
   }
