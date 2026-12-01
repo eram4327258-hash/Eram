@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#e9e8df">
+  <meta name="theme-color" content="#222c25">
   <meta name="description" content="Eram — a personal visual journal of photography, games, maths, music and everyday life.">
   <title>ERAM — Personal Journal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,11 +14,18 @@
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
+
   <header class="topbar">
     <a class="wordmark" href="#home">ERAM<span>.</span></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav">
-      <a href="#photography">Photography</a><a href="#about">About</a><a href="#interests">Interests</a><a href="#play">Play</a><a href="#contact" class="nav-contact">Say hello <span>↗</span></a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" aria-label="Primary">
+      <a href="#photography">Photography</a>
+      <a href="#about">About</a>
+      <a href="#interests">Interests</a>
+      <a href="#play">Play</a>
+      <a href="#contact" class="nav-contact">Say hello <span>↗</span></a>
     </nav>
   </header>
 
@@ -27,71 +34,151 @@
       <div class="hero-bg" role="img" aria-label="A view across the river and green hills"></div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal visible">
           <p class="eyebrow light"><i></i> A PERSONAL VISUAL JOURNAL</p>
           <h1>Hey, I'm<br><em>Eram.</em></h1>
           <p class="hero-intro">I collect moments, chase good light, get lost in games, maths, music and the occasional spontaneous plan.</p>
-          <div class="hero-actions"><a class="pill pill-light" href="#photography">Explore my world <span>↓</span></a><a class="text-link light-link" href="#about">A little about me ↗</a></div>
+          <div class="hero-actions">
+            <a class="pill pill-light" href="#photography">Explore my world <span>↓</span></a>
+            <a class="text-link light-link" href="#about">A little about me ↗</a>
+          </div>
         </div>
       </div>
-      <div class="hero-bottom"><span>RAJSHAHI, BANGLADESH</span><span>SCROLL TO EXPLORE ↓</span><span>EST. CURIOUS</span></div>
+      <div class="hero-bottom">
+        <span>RAJSHAHI, BANGLADESH</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+        <span>EST. CURIOUS</span>
+      </div>
     </section>
 
     <section class="intro section-pad" id="about">
-      <div class="section-kicker reveal"><span>01</span> / A QUICK INTRO</div>
+      <div class="section-kicker reveal visible"><span>01</span> / A QUICK INTRO</div>
       <div class="intro-grid">
-        <h2 class="reveal">Not just one<br>kind of <em>person.</em></h2>
-        <div class="intro-text reveal" data-delay="120"><div class="about-portrait"><img src="assets/portrait.jpg" alt="Portrait of Eram"><span><b>THE PERSON BEHIND THE LENS</b><small>Usually looking for the next frame.</small></span></div><p>Some days you'll find me behind a camera. Other days I'm deep into a game, stuck on a maths problem, building a playlist or just hanging out.</p><p>This is my little corner of the internet — a mix of things I make, things I like, and moments worth keeping.</p><a class="under-link" href="#contact">Have something to say? <span>↗</span></a></div>
+        <h2 class="reveal visible">Not just one<br>kind of <em>person.</em></h2>
+        <div class="intro-text reveal visible" data-delay="120">
+          <div class="about-portrait">
+            <img src="assets/portrait.jpg" alt="Portrait of Eram">
+            <span><b>THE PERSON BEHIND THE LENS</b><small>Usually looking for the next frame.</small></span>
+          </div>
+          <p>Some days you'll find me behind a camera. Other days I'm deep into a game, stuck on a maths problem, building a playlist or just hanging out.</p>
+          <p>This is my little corner of the internet — a mix of things I make, things I like, and moments worth keeping.</p>
+          <a class="under-link" href="#contact">Have something to say? <span>↗</span></a>
+        </div>
       </div>
     </section>
 
     <section class="photo-feature" id="photography">
-      <div class="feature-image feature-tea" data-parallax><img src="assets/tea-garden.jpg" alt="Green tea garden with tall trees" loading="lazy"><div class="image-wash"></div><div class="feature-label"><span>01 — LAND & LIGHT</span><b>Somewhere<br>in the green.</b></div></div>
-      <div class="feature-caption"><span>PHOTOGRAPHY / FIELD NOTES</span><span>FUJIFILM X-M5 · EVERY FRAME HAS A PLACE</span></div>
+      <div class="feature-image feature-tea" data-parallax>
+        <img src="assets/tea-garden.jpg" alt="Green tea garden with tall trees" loading="lazy">
+        <div class="image-wash"></div>
+        <div class="feature-label"><span>01 — LAND &amp; LIGHT</span><b>Somewhere<br>in the green.</b></div>
+      </div>
+      <div class="feature-caption">
+        <span>PHOTOGRAPHY / FIELD NOTES</span>
+        <span>FUJIFILM X-M5 · EVERY FRAME HAS A PLACE</span>
+      </div>
     </section>
 
     <section class="gallery-section section-pad">
-      <div class="gallery-heading reveal"><div><div class="section-kicker"><span>02</span> / THROUGH MY LENS</div><h2>Little pieces<br>of <em>everywhere.</em></h2></div><p>A few frames from days out, quiet corners and places that made me stop for a second.</p></div>
+      <div class="gallery-heading reveal visible">
+        <div>
+          <div class="section-kicker"><span>02</span> / THROUGH MY LENS</div>
+          <h2>Little pieces<br>of <em>everywhere.</em></h2>
+        </div>
+        <p>A few frames from days out, quiet corners and places that made me stop for a second.</p>
+      </div>
       <div class="mosaic">
-        <button class="photo-card card-river reveal" data-full="assets/riverbank.jpg" aria-label="View riverbank photograph"><img src="assets/riverbank.jpg" alt="Green hillside above a rocky river" loading="lazy"><span class="photo-meta">01 <b>RIVERBANK</b><i>↗</i></span></button>
-        <button class="photo-card card-boat reveal" data-full="assets/boat-journey.jpg" aria-label="View boat journey photograph"><img src="assets/boat-journey.jpg" alt="View from a wooden boat on turquoise water" loading="lazy"><span class="photo-meta">02 <b>ON THE WATER</b><i>↗</i></span></button>
-        <button class="photo-card card-lily reveal" data-full="assets/lily-pond.jpg" aria-label="View lily pond photograph"><img src="assets/lily-pond.jpg" alt="Pink water lily in a pond" loading="lazy"><span class="photo-meta">03 <b>QUIET WATERS</b><i>↗</i></span></button>
-        <button class="photo-card card-leaves reveal" data-full="assets/backlit-leaves.jpg" aria-label="View backlit leaves photograph"><img src="assets/backlit-leaves.jpg" alt="Sunlight shining through leaves" loading="lazy"><span class="photo-meta">04 <b>CHASING LIGHT</b><i>↗</i></span></button>
-        <button class="photo-card card-mountain reveal" data-full="assets/mountain-dusk.jpg" aria-label="View mountain dusk photograph"><img src="assets/mountain-dusk.jpg" alt="Layered hills at dusk" loading="lazy"><span class="photo-meta">05 <b>LAST LIGHT</b><i>↗</i></span></button>
-        <button class="photo-card card-monkeys reveal" data-full="assets/monkeys-in-trees.jpg" aria-label="View monkeys in trees photograph"><img src="assets/monkeys-in-trees.jpg" alt="Monkeys among sunlit branches" loading="lazy"><span class="photo-meta">06 <b>UNEXPECTED COMPANY</b><i>↗</i></span></button>
+        <button type="button" class="photo-card card-river reveal visible" data-full="assets/riverbank.jpg" aria-label="View riverbank photograph">
+          <img src="assets/riverbank.jpg" alt="Green hillside above a rocky river" loading="lazy">
+          <span class="photo-meta">01 <b>RIVERBANK</b><i>↗</i></span>
+        </button>
+        <button type="button" class="photo-card card-boat reveal visible" data-full="assets/boat-journey.jpg" aria-label="View boat journey photograph">
+          <img src="assets/boat-journey.jpg" alt="View from a wooden boat on turquoise water" loading="lazy">
+          <span class="photo-meta">02 <b>ON THE WATER</b><i>↗</i></span>
+        </button>
+        <button type="button" class="photo-card card-lily reveal visible" data-full="assets/lily-pond.jpg" aria-label="View lily pond photograph">
+          <img src="assets/lily-pond.jpg" alt="Pink water lily in a pond" loading="lazy">
+          <span class="photo-meta">03 <b>QUIET WATERS</b><i>↗</i></span>
+        </button>
+        <button type="button" class="photo-card card-leaves reveal visible" data-full="assets/backlit-leaves.jpg" aria-label="View backlit leaves photograph">
+          <img src="assets/backlit-leaves.jpg" alt="Sunlight shining through leaves" loading="lazy">
+          <span class="photo-meta">04 <b>CHASING LIGHT</b><i>↗</i></span>
+        </button>
+        <button type="button" class="photo-card card-mountain reveal visible" data-full="assets/mountain-dusk.jpg" aria-label="View mountain dusk photograph">
+          <img src="assets/mountain-dusk.jpg" alt="Layered hills at dusk" loading="lazy">
+          <span class="photo-meta">05 <b>LAST LIGHT</b><i>↗</i></span>
+        </button>
+        <button type="button" class="photo-card card-monkeys reveal visible" data-full="assets/monkeys-in-trees.jpg" aria-label="View monkeys in trees photograph">
+          <img src="assets/monkeys-in-trees.jpg" alt="Monkeys among sunlit branches" loading="lazy">
+          <span class="photo-meta">06 <b>UNEXPECTED COMPANY</b><i>↗</i></span>
+        </button>
       </div>
       <p class="gallery-footnote">ALL PHOTOGRAPHS SHOT BY ERAM · TAP ANY FRAME TO EXPAND</p>
     </section>
 
     <section class="story-banner" data-parallax>
       <img src="assets/sand-boats.jpg" alt="Workers and wooden boats along the river" loading="lazy">
-      <div class="story-overlay"></div><div class="story-content reveal"><span>THE WORLD KEEPS MOVING</span><h2>Stories happen<br>in the <em>in-between.</em></h2><p>People, places, passing moments. That's what keeps me reaching for the camera.</p></div>
+      <div class="story-overlay"></div>
+      <div class="story-content reveal visible">
+        <span>THE WORLD KEEPS MOVING</span>
+        <h2>Stories happen<br>in the <em>in-between.</em></h2>
+        <p>People, places, passing moments. That's what keeps me reaching for the camera.</p>
+      </div>
     </section>
 
     <section class="details-strip">
-      <div class="detail-image"><img src="assets/boat-workers.jpg" alt="A moment from the river" loading="lazy"></div>
-      <div class="detail-copy reveal"><div class="section-kicker"><span>03</span> / OUT THERE</div><h2>More than<br>a <em>viewfinder.</em></h2><p>I'm drawn to the little details — the colour of the water, the rhythm of a place, the people who give it character.</p></div>
+      <div class="detail-image">
+        <img src="assets/boat-workers.jpg" alt="A moment from the river" loading="lazy">
+      </div>
+      <div class="detail-copy reveal visible">
+        <div class="section-kicker"><span>03</span> / OUT THERE</div>
+        <h2>More than<br>a <em>viewfinder.</em></h2>
+        <p>I'm drawn to the little details — the colour of the water, the rhythm of a place, the people who give it character.</p>
+      </div>
     </section>
 
     <section class="interests section-pad" id="interests">
-      <div class="section-kicker reveal"><span>04</span> / OFF-CAMERA</div>
-      <div class="interests-head reveal"><h2>Other tabs<br>always <em>open.</em></h2><p>My interests don't fit into one category. That's kind of the point.</p></div>
+      <div class="section-kicker reveal visible"><span>04</span> / OFF-CAMERA</div>
+      <div class="interests-head reveal visible">
+        <h2>Other tabs<br>always <em>open.</em></h2>
+        <p>My interests don't fit into one category. That's kind of the point.</p>
+      </div>
       <div class="interest-list">
-        <a class="interest-row reveal" href="#play"><span>01</span><h3>Gaming</h3><p>Worlds to explore, stories to get lost in — including one I built below.</p><b>↓</b></a>
-        <div class="interest-row reveal"><span>02</span><h3>Mathematics</h3><p>Patterns, puzzles and the satisfaction of a solution.</p><b>↗</b></div>
-        <div class="interest-row reveal"><span>03</span><h3>Music</h3><p>A soundtrack for pretty much everything.</p><b>↗</b></div>
-        <div class="interest-row reveal"><span>04</span><h3>Good company</h3><p>Hanging out, spontaneous plans, real life.</p><b>↗</b></div>
+        <a class="interest-row reveal visible" href="#play">
+          <span>01</span>
+          <h3>Gaming</h3>
+          <p>Worlds to explore, stories to get lost in — jump to the build below.</p>
+          <b>↓</b>
+        </a>
+        <div class="interest-row reveal visible">
+          <span>02</span>
+          <h3>Mathematics</h3>
+          <p>Patterns, puzzles and the satisfaction of a solution.</p>
+          <b>↗</b>
+        </div>
+        <div class="interest-row reveal visible">
+          <span>03</span>
+          <h3>Music</h3>
+          <p>A soundtrack for pretty much everything.</p>
+          <b>↗</b>
+        </div>
+        <div class="interest-row reveal visible">
+          <span>04</span>
+          <h3>Good company</h3>
+          <p>Hanging out, spontaneous plans, real life.</p>
+          <b>↗</b>
+        </div>
       </div>
     </section>
 
     <section class="play-section section-pad" id="play">
-      <div class="section-kicker reveal"><span>05</span> / SOMETHING I MADE</div>
-      <div class="play-head reveal">
+      <div class="section-kicker reveal visible"><span>05</span> / SOMETHING I MADE</div>
+      <div class="play-head reveal visible">
         <h2>Play a little<br><em>experiment.</em></h2>
-        <p>Between photos and late-night problem sets, I put together a small playable HTML game. Step in and try a run.</p>
+        <p>An interactive build I put together in HTML. Tap start to load the stage and jump right in.</p>
       </div>
 
-      <figure class="play-plate reveal" data-delay="120">
+      <figure class="play-plate reveal visible" data-delay="100">
         <div class="play-viewport" id="game-stage">
           <iframe
             id="game-frame"
@@ -105,7 +192,7 @@
             <img src="assets/mountain-dusk.jpg" alt="" loading="lazy">
             <div class="play-cover-wash"></div>
             <div class="play-cover-content">
-              <span class="play-tag">INTERACTIVE BUILD · BROWSER EDITION</span>
+              <span class="play-tag">PLAYABLE BUILD · BROWSER STAGE</span>
               <h3>Ready when<br>you <em>are.</em></h3>
               <button type="button" class="pill pill-light" id="game-start">Start playing <span>▶</span></button>
             </div>
@@ -113,7 +200,7 @@
         </div>
 
         <figcaption class="play-caption">
-          <span>BUILT BY ERAM · CLICK INSIDE TO FOCUS CONTROLS</span>
+          <span id="game-status-text">STAND BY · TAP START TO LOAD GAME</span>
           <span class="play-controls">
             <button type="button" class="text-action" id="game-restart">Restart ↺</button>
             <button type="button" class="text-action" id="game-fullscreen">Fullscreen ↗</button>
@@ -123,6 +210,33 @@
     </section>
 
     <section class="closing" id="contact">
-      <div class="closing-bg"><img src="assets/backlit-leaves.jpg" alt="" loading="lazy"></div><div class="closing-overlay"></div>
-      <div class="closing-content reveal"><p class="eyebrow light
-                                            
+      <div class="closing-bg"><img src="assets/backlit-leaves.jpg" alt="" loading="lazy"></div>
+      <div class="closing-overlay"></div>
+      <div class="closing-content reveal visible">
+        <p class="eyebrow light"><i></i> THAT'S A LITTLE ABOUT ME</p>
+        <h2>Let's make<br><em>something</em><br>happen.</h2>
+        <p>Got a project, an idea, or just want to talk? Drop a message.</p>
+        <a class="pill pill-light" href="https://forms.gle/" target="_blank" rel="noreferrer">Open contact form <span>↗</span></a>
+        <small>Replace this link with your Google Form URL to receive messages.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="#home">ERAM<span>.</span></a>
+    <p>MADE OF MOMENTS &amp; CURIOSITY.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/passive.eram/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
+      <a href="https://github.com/eram4327258-hash/Eram" target="_blank" rel="noreferrer">GITHUB ↗</a>
+    </div>
+    <span class="copyright">© 2026 ERAM</span>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photograph">
+    <button type="button" class="lightbox-close" aria-label="Close image">×</button>
+    <img src="" alt="Expanded photograph">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
