@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0d">
+  <meta name="description" content="The personal portfolio of Eram — photography, gaming, mathematics, music and everyday life.">
+  <title>Eram Eshmam Ahmed — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" id="progress"></div>
+  <header class="nav" id="top">
+    <a class="brand" href="#home" aria-label="Eram home"><span class="brand-mark">E.</span><span>ERAM ESHMAM AHMED</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav id="navLinks">
+      <a href="#about">About</a><a href="#interests">Interests</a><a href="#gallery">Photography</a><a href="#connect" class="nav-contact">Let's connect <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-portrait section-pad" id="home">
+      <div class="hero-visual reveal">
+        <div class="hero-image-wrap">
+          <img src="assets/eram-portrait.jpg" alt="Eram's portrait">
+          <div class="image-caption"><span>ERAM / PERSONAL ARCHIVE</span><span>01 — PORTRAIT</span></div>
+        </div>
+        <div class="hero-stamp">A LIFE<br>IN FRAME<span>✳</span></div>
+      </div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="live-dot"></span> A PERSONAL PORTFOLIO</p>
+        <h1>Hi, I'm<br><em>Eram.</em></h1>
+        <p class="hero-intro">A student with a camera in hand, music in the background, and a curiosity that moves between photography, gaming, mathematics and everything in between.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#about">A little about me <span>↓</span></a>
+          <a class="text-link" href="#gallery">Explore my photographs <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>JUST GETTING STARTED</span></div>
+    </section>
+    <section class="intro section-pad" id="about">
+      <div class="section-kicker reveal"><span>01</span><span>THE PERSON BEHIND THE LENS</span></div>
+      <div class="intro-grid">
+        <div class="portrait-frame reveal">
+          <img src="assets/portrait.jpg" alt="Portrait of Eram Eshmam Ahmed">
+          <span class="portrait-note">A little about me ↗</span>
+        </div>
+        <div class="intro-copy reveal">
+          <p class="eyebrow">HELLO, I'M ERAM</p>
+          <h2>Learning, exploring<br>and <em>making sense</em><br>of the world.</h2>
+          <p>I'm a student who enjoys exploring different worlds — through photography, mathematics, music, games and the people I spend time with.</p>
+          <p>I don't want to be defined by just one interest. I'm here to keep learning, try new things and collect experiences along the way.</p>
+          <div class="facts">
+            <div><span>BASED IN</span><strong>Bangladesh</strong></div>
+            <div><span>CURRENTLY</span><strong>Student</strong></div>
+            <div><span>ALWAYS UP FOR</span><strong>Something new</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="interests section-pad" id="interests">
+      <div class="section-kicker reveal"><span>02</span><span>THINGS THAT MAKE ME, ME</span></div>
+      <div class="interests-heading reveal"><h2>A few of my<br><em>favourite worlds.</em></h2><p>Different interests, one curious mind. These are the things I keep coming back to.</p></div>
+      <div class="interest-grid">
+        <article class="interest-card photo-card reveal"><span class="card-number">01 / VISUALS</span><div class="interest-icon">◉</div><h3>Photography</h3><p>Finding interesting light, colours and little moments worth remembering.</p><span class="card-arrow">↗</span></article>
+        <article class="interest-card math-card reveal"><span class="card-number">02 / LOGIC</span><div class="interest-icon">∑</div><h3>Mathematics</h3><p>Patterns, problem-solving and the satisfaction of making a difficult idea click.</p><span class="card-arrow">↗</span></article>
+        <article class="interest-card game-card reveal"><span class="card-number">03 / PLAY</span><div class="interest-icon">⌁</div><h3>Gaming</h3><p>New worlds, good stories, clever mechanics and a little friendly competition.</p><span class="card-arrow">↗</span></article>
+        <article class="interest-card music-card reveal"><span class="card-number">04 / SOUND</span><div class="interest-icon">♫</div><h3>Music</h3><p>A soundtrack for everything — focus sessions, long rides and slow evenings.</p><span class="card-arrow">↗</span></article>
+        <article class="interest-card people-card reveal"><span class="card-number">05 / PEOPLE</span><div class="interest-icon">✳</div><h3>Hanging out</h3><p>Good conversations, spontaneous plans and making memories with people.</p><span class="card-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="gallery section-pad" id="gallery">
+      <div class="section-kicker reveal"><span>03</span><span>PHOTOGRAPHY / SELECTED FRAMES</span></div>
+      <div class="gallery-heading reveal"><h2>The world,<br><em>as I see it.</em></h2><p>Places, people, light and small details I wanted to hold on to. Photographed by me.</p></div>
+      <div class="photo-mosaic">
+        <button class="gallery-item reveal" data-image="assets/river-landscape.jpg" data-caption="Riverside, Bangladesh">
+          <img src="assets/river-landscape.jpg" alt="Riverside, Bangladesh" loading="lazy">
+          <span class="gallery-overlay"><span>01 — LANDSCAPE</span><b>Riverside, Bangladesh</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item gallery-tall reveal" data-image="assets/tea-garden.jpg" data-caption="A quiet stretch of green">
+          <img src="assets/tea-garden.jpg" alt="A quiet stretch of green" loading="lazy">
+          <span class="gallery-overlay"><span>02 — LANDSCAPE</span><b>A quiet stretch of green</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item reveal" data-image="assets/boat-journey.jpg" data-caption="Out on the water">
+          <img src="assets/boat-journey.jpg" alt="Out on the water" loading="lazy">
+          <span class="gallery-overlay"><span>03 — TRAVEL</span><b>Out on the water</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item reveal" data-image="assets/riverbank.jpg" data-caption="Where the river bends">
+          <img src="assets/riverbank.jpg" alt="Where the river bends" loading="lazy">
+          <span class="gallery-overlay"><span>04 — LANDSCAPE</span><b>Where the river bends</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item reveal" data-image="assets/sand-boats.jpg" data-caption="Work along the river">
+          <img src="assets/sand-boats.jpg" alt="Work along the river" loading="lazy">
+          <span class="gallery-overlay"><span>05 — DOCUMENTARY</span><b>Work along the river</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item reveal" data-image="assets/boat-workers.jpg" data-caption="A day on the water">
+          <img src="assets/boat-workers.jpg" alt="A day on the water" loading="lazy">
+          <span class="gallery-overlay"><span>06 — DOCUMENTARY</span><b>A day on the water</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item gallery-tall reveal" data-image="assets/mountain-dusk.jpg" data-caption="The hills at dusk">
+          <img src="assets/mountain-dusk.jpg" alt="The hills at dusk" loading="lazy">
+          <span class="gallery-overlay"><span>07 — LANDSCAPE</span><b>The hills at dusk</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item reveal" data-image="assets/lily-pond.jpg" data-caption="A little stillness">
+          <img src="assets/lily-pond.jpg" alt="A little stillness" loading="lazy">
+          <span class="gallery-overlay"><span>08 — DETAILS</span><b>A little stillness</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item gallery-tall reveal" data-image="assets/backlit-leaves.jpg" data-caption="Light through the leaves">
+          <img src="assets/backlit-leaves.jpg" alt="Light through the leaves" loading="lazy">
+          <span class="gallery-overlay"><span>09 — DETAILS</span><b>Light through the leaves</b><i>View image ↗</i></span>
+        </button>
+        <button class="gallery-item reveal" data-image="assets/monkeys-in-trees.jpg" data-caption="Among the branches">
+          <img src="assets/monkeys-in-trees.jpg" alt="Among the branches" loading="lazy">
+          <span class="gallery-overlay"><span>10 — WILDLIFE</span><b>Among the branches</b><i>View image ↗</i></span>
+        </button>
+      </div>
+    </section>
+    <section class="school section-pad">
+      <div class="section-kicker reveal"><span>04</span><span>THE JOURNEY SO FAR</span></div>
+      <div class="school-panel reveal">
+        <div><p class="eyebrow">CURRENT CHAPTER</p><h2>Still curious.<br><em>Still becoming.</em></h2></div>
+        <div class="school-detail"><span>WHAT I VALUE</span><h3>Learning, exploring<br>and making memories</h3><p>Photography · Games · Maths · Music</p><span class="school-line"></span><p class="school-foot">Always learning. Always becoming.</p></div>
+      </div>
+    </section>
+
+    <section class="connect section-pad" id="connect">
+      <div class="section-kicker reveal"><span>05</span><span>OPEN TO GOOD CONVERSATIONS</span></div>
+      <div class="connect-grid">
+        <div class="connect-copy reveal"><p class="eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let's make<br><em>something happen.</em></h2><p>Want to talk photography, ideas, technology or just say hello? Send a message.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/passive.eram/" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM</span><b>@passive.eram</b><i>↗</i></a>
+            <a href="https://github.com/eram4327258-hash/Eram" target="_blank" rel="noopener noreferrer"><span>GITHUB</span><b>eram4327258-hash</b><i>↗</i></a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <label for="sender">YOUR NAME</label><input id="sender" name="name" placeholder="What should I call you?" required>
+          <label for="email">YOUR EMAIL</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <label for="message">YOUR MESSAGE</label><textarea id="message" name="message" rows="4" placeholder="Tell me what's on your mind..." required></textarea>
+          <button class="button button-light submit-button" type="submit">Prepare message <span>↗</span></button>
+          <p class="form-note">This opens your email app with the message ready to send. No message is stored on this website.</p>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">E.</span><span>ERAM ESHMAM AHMED</span></a><span>MADE WITH CURIOSITY · RAJSHAHI, BD</span><a href="#top">BACK TO TOP ↑</a><small>© <span id="year"></span> ERAM ESHMAM AHMED</small></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded photograph">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <img id="lightboxImage" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
