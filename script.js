@@ -387,7 +387,8 @@
         lightboxImg.src = card.dataset.full || "";
         const img = card.querySelector("img");
         lightboxImg.alt = img ? img.alt : "Expanded photograph";
-        lightbox.classList.add("open");
+        lightbox.hidden = false;
+        requestAnimationFrame(() => lightbox.classList.add("open"));
         document.body.style.overflow = "hidden";
         sfx.openFrame();
       });
@@ -398,6 +399,11 @@
       lightbox.classList.remove("open");
       document.body.style.overflow = "";
       sfx.closeFrame();
+      setTimeout(() => {
+        if (!lightbox.classList.contains("open")) {
+          lightbox.hidden = true;
+        }
+      }, 320);
     };
 
     lightbox.addEventListener("click", (e) => {
@@ -512,3 +518,4 @@
     });
   }
 })();
+    
