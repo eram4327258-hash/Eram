@@ -4,11 +4,11 @@
   --ease-snap:cubic-bezier(.7,.02,.28,1);
 }
 
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip;width:100%}
-body{margin:0;width:100%;max-width:100vw;background:#222c25;color:#e8e4d7;font-family:"DM Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;width:100%;background:#222c25;color:#e8e4d7;font-family:"DM Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
-main,section,header,footer{max-width:100%}
+main,section,header,footer{width:100%;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 :focus-visible{outline:2px solid #b9d68e;outline-offset:3px}
@@ -186,7 +186,7 @@ button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-sele
 .interest-note span{font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.12em;color:#5c6c56;margin-right:8px}
 .interest-row.is-open .interest-note{display:block;animation:noteReveal .28s var(--ease-out)}
 
-/* Arcade Lab: 1-bit saw-blade & hazard-yellow energy framed inside olive/moss */
+/* Arcade Lab */
 .play-section{position:relative;background:#1c261f;color:#f3f1ea;border-top:1px solid #38493c;overflow:hidden}
 .play-stripe{position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(-45deg,#f4c430 0 10px,#121613 10px 20px);opacity:.92}
 .play-section .section-kicker{color:#c5d1b6}
@@ -198,7 +198,7 @@ button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-sele
 .play-rig{margin:0;perspective:1150px}
 .play-deck{position:relative;width:100%;aspect-ratio:16/9;min-height:430px;max-height:76vh;background:#0c0f0d;border:2px solid #f3f1ea;box-shadow:10px 10px 0 #f4c430,0 28px 70px #060a07a8;overflow:hidden;transform-style:preserve-3d;transition:transform .32s var(--ease-out),box-shadow .35s var(--ease-out)}
 .play-deck.is-live{box-shadow:0 0 0 1px #f4c430,0 24px 70px #060a07c4}
-.play-deck:fullscreen{aspect-ratio:auto;min-height:0;max-height:none;width:100vw;height:100vh;border:0;box-shadow:none;transform:none!important}
+.play-deck:fullscreen{aspect-ratio:auto;min-height:0;max-height:none;width:100%;height:100%;border:0;box-shadow:none;transform:none!important}
 .play-deck iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
 .reg-mark{position:absolute;z-index:4;font-family:"DM Mono",monospace;font-size:12px;line-height:1;color:#f4c430;pointer-events:none;opacity:.85;transition:transform .35s var(--ease-out)}
@@ -234,4 +234,6 @@ button{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-sele
 .play-hud{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 4px 0;font:10px "DM Mono",monospace;letter-spacing:.12em;color:#b8c2b0;flex-wrap:wrap}
 .hud-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .hud-dot{width:8px;height:8px;background:#f4c430;display:inline-block;transition:background .25s,box-shadow .25s}
-.hud-dot.live{background:#b9d68e;box-shadow:0 0 12px #b9d68e;animation:pulseDot 1.6s ease
+.hud-dot.live{background:#b9d68e;box-shadow:0 0 12px #b9d68e;animation:pulseDot 1.6s ease-in-out infinite}
+.hud-sep{opacity:.4}
+.h
