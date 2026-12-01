@@ -19,7 +19,25 @@ if(matchMedia('(hover:hover) and (min-width:801px)').matches){document.querySele
 
 const gameFrame=document.getElementById('game-frame');
 const gameStage=document.getElementById('game-stage');
+const gameCover=document.getElementById('game-cover');
+const gameStart=document.getElementById('game-start');
 const gameRestart=document.getElementById('game-restart');
 const gameFullscreen=document.getElementById('game-fullscreen');
-if(gameRestart&&gameFrame){gameRestart.addEventListener('click',()=>{gameFrame.src='game/index.html?v='+Date.now();});}
-if(gameFullscreen&&gameStage){gameFullscreen.addEventListener('click',()=>{const target=gameStage.requestFullscreen?gameStage:gameFrame;if(target&&target.requestFullscreen)target.requestFullscreen().catch(()=>{});});}
+function launchGame(forceReload){
+  if(!gameFrame)return;
+  const base=gameFrame.dataset.src||'game/index.html';
+  if(forceReload||!gameFrame.getAttribute('src')){
+    gameFrame.src=forceReload?`${base}?v=${Date.now()}`:base;
+  }
+  if(gameCover)gameCover.classList.add('hidden');
+  gameFrame.focus();
+}
+if(gameStart)gameStart.addEventListener('click',()=>launchGame(false));
+if(gameRestart)gameRestart.addEventListener('click',()=>launchGame(true));
+if(gameFullscreen&&gameStage){
+  gameFullscreen.addEventListener('click',()=>{
+    launchGame(false);
+    const target=gameStage.requestFullscreen?gameStage:gameFrame;
+    if(target&&target.requestFullscreen)target.requestFullscreen().catch(()=>{});
+  });
+}
