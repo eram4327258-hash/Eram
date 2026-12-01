@@ -107,6 +107,7 @@
 
   const heroSection = document.querySelector(".hero");
   const heroBg = document.querySelector(".hero-bg");
+  const heroCopy = document.querySelector(".hero-copy");
 
   const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]"))
     .map((el) => ({
@@ -127,14 +128,22 @@
       const heroRect = heroSection.getBoundingClientRect();
       const heroHeight = Math.max(1, heroSection.offsetHeight);
       const scrolledPast = Math.max(0, Math.min(1, -heroRect.top / heroHeight));
-      const heroOffsetY = scrolledPast * 44;
-      const heroScale = 1.1 + scrolledPast * 0.08;
+      const heroOffsetY = scrolledPast * 64;
+      const heroScale = 1.1 + scrolledPast * 0.1;
+      const blurPx = 4 + scrolledPast * 3.5;
       heroBg.style.transform = `translate3d(0, ${heroOffsetY.toFixed(1)}px, 0) scale(${heroScale.toFixed(3)})`;
+      heroBg.style.filter = `blur(${blurPx.toFixed(1)}px) saturate(${(0.88 + scrolledPast * 0.14).toFixed(2)})`;
+      if (heroCopy) {
+        const copyShiftY = scrolledPast * -28;
+        const copyOpacity = Math.max(0.2, 1 - scrolledPast * 0.72);
+        heroCopy.style.transform = `translate3d(0, ${copyShiftY.toFixed(1)}px, 0)`;
+        heroCopy.style.opacity = copyOpacity.toFixed(2);
+      }
     }
 
     for (const item of parallaxItems) {
       const rect = item.el.getBoundingClientRect();
-      if (rect.bottom < -100 || rect.top > vh + 100) continue;
+      if (rect.bottom < -120 || rect.top > vh + 120) continue;
       const progressRatio = (vh - rect.top) / (vh + rect.height);
       const centered = Math.max(-0.5, Math.min(0.5, progressRatio - 0.5));
       const offsetY = -centered * 2 * item.range;
