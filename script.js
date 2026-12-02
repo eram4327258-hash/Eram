@@ -89,7 +89,7 @@
       }
     }, { passive: true });
     el.addEventListener("click", () => {
-      if (el.classList.contains("photo-card")) return;
+      if (el.classList.contains("photo-card") || el.classList.contains("movie-poster")) return;
       if (el.closest(".nav")) sfx.nav();
       else sfx.click();
     });
@@ -101,7 +101,7 @@
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
   const navLinks = Array.from(document.querySelectorAll(".nav a[data-nav]"));
-  const trackedSections = ["about", "gallery", "interests", "play", "contact"]
+  const trackedSections = ["about", "gallery", "interests", "play", "movies", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -214,31 +214,34 @@
   const prevBtn = lightbox ? lightbox.querySelector(".lightbox-prev") : null;
   const nextBtn = lightbox ? lightbox.querySelector(".lightbox-next") : null;
   const photoCards = Array.from(document.querySelectorAll(".photo-card"));
-  let currentPhotoIndex = -1;
-  let lastFocusedCard = null;
+  const moviePosters = Array.from(document.querySelectorAll(".movie-poster"));
+  let activeCollection = photoCards;
+  let currentItemIndex = -1;
+  let lastFocusedEl = null;
 
-  function showPhotoAt(index) {
-    if (!lightbox || !lightboxImg || !photoCards.length) return;
-    const count = photoCards.length;
-    currentPhotoIndex = ((index % count) + count) % count;
-    const card = photoCards[currentPhotoIndex];
-    const thumb = card.querySelector("img");
-    const label = card.querySelector(".photo-meta b");
+  function showItemAt(index) {
+    if (!lightbox || !lightboxImg || !activeCollection.length) return;
+    const count = activeCollection.length;
+    currentItemIndex = ((index % count) + count) % count;
+    const item = activeCollection[currentItemIndex];
+    const thumb = item.querySelector("img");
+    const photoLabel = item.querySelector(".photo-meta b");
 
-    lightboxImg.src = card.dataset.full || (thumb ? thumb.src : "");
-    lightboxImg.alt = thumb ? thumb.alt : "Expanded photograph";
+    lightboxImg.src = item.dataset.full || item.dataset.poster || (thumb ? thumb.src : "");
+    lightboxImg.alt = thumb ? thumb.alt : "Expanded image";
     if (lightboxCounter) {
-      lightboxCounter.textContent = `${String(currentPhotoIndex + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+      lightboxCounter.textContent = `${String(currentItemIndex + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
     }
     if (lightboxTitle) {
-      lightboxTitle.textContent = label ? label.textContent.trim() : "";
+      lightboxTitle.textContent = item.dataset.title || (photoLabel ? photoLabel.textContent.trim() : "");
     }
   }
 
-  function openLightboxAt(index, triggerEl) {
-    if (!lightbox) return;
-    lastFocusedCard = triggerEl || document.activeElement;
-    showPhotoAt(index);
+  function openLightboxAt(collection, index, triggerEl) {
+    if (!lightbox || !collection.length) return;
+    activeCollection = collection;
+    lastFocusedEl = triggerEl || document.activeElement;
+    showItemAt(index);
     lightbox.classList.add("open");
     document.body.style.overflow = "hidden";
     sfx.open();
@@ -248,26 +251,30 @@
     if (!lightbox || !lightbox.classList.contains("open")) return;
     lightbox.classList.remove("open");
     document.body.style.overflow = "";
-    currentPhotoIndex = -1;
+    currentItemIndex = -1;
     sfx.close();
-    if (lastFocusedCard && typeof lastFocusedCard.focus === "function") {
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
       try {
-        lastFocusedCard.focus();
+        lastFocusedEl.focus();
       } catch (_) {}
     }
-    lastFocusedCard = null;
+    lastFocusedEl = null;
   }
 
-  if (lightbox && lightboxImg && photoCards.length) {
+  if (lightbox && lightboxImg) {
     photoCards.forEach((card, idx) => {
-      card.addEventListener("click", () => openLightboxAt(idx, card));
+      card.addEventListener("click", () => openLightboxAt(photoCards, idx, card));
+    });
+
+    moviePosters.forEach((poster, idx) => {
+      poster.addEventListener("click", () => openLightboxAt(moviePosters, idx, poster));
     });
 
     if (prevBtn) {
       prevBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         sfx.nav();
-        showPhotoAt(currentPhotoIndex - 1);
+        showItemAt(currentItemIndex - 1);
       });
     }
 
@@ -275,7 +282,7 @@
       nextBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         sfx.nav();
-        showPhotoAt(currentPhotoIndex + 1);
+        showItemAt(currentItemIndex + 1);
       });
     }
 
@@ -290,10 +297,10 @@
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowRight") {
         sfx.nav();
-        showPhotoAt(currentPhotoIndex + 1);
+        showItemAt(currentItemIndex + 1);
       } else if (e.key === "ArrowLeft") {
         sfx.nav();
-        showPhotoAt(currentPhotoIndex - 1);
+        showItemAt(currentItemIndex - 1);
       }
     });
   }
