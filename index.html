@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261201-3">
+  <link rel="stylesheet" href="styles.css?v=20261202-2">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -25,6 +25,7 @@
       <a href="#gallery" data-nav="gallery">Photography</a>
       <a href="#interests" data-nav="interests">Interests</a>
       <a href="#play" data-nav="play">Play</a>
+      <a href="#movies" data-nav="movies">Movies</a>
       <a href="#contact" class="nav-contact" data-nav="contact">Say hello <span>↗</span></a>
       <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Toggle UI sound">SFX: ON</button>
     </nav>
@@ -157,8 +158,14 @@
           <p>Pitch time, quick footwork, reading the game and playing hard.</p>
           <b>·</b>
         </div>
-        <div class="interest-row reveal visible">
+        <a class="interest-row reveal visible" href="#movies">
           <span>05</span>
+          <h3>Cinema</h3>
+          <p>Stories, atmosphere and frames that stick after the credits.</p>
+          <b>↓</b>
+        </a>
+        <div class="interest-row reveal visible">
+          <span>06</span>
           <h3>Good company</h3>
           <p>Hanging out, spontaneous plans, real life.</p>
           <b>·</b>
@@ -226,6 +233,128 @@
       </figure>
     </section>
 
+    <section class="movies-section section-pad" id="movies">
+      <div class="movies-head reveal visible">
+        <div>
+          <div class="section-kicker"><span>06</span> / ON SCREEN</div>
+          <h2>Films that<br><em>stay</em> with me.</h2>
+        </div>
+        <p>Nine favourites I keep coming back to — for the atmosphere, the tension, or the way they end.</p>
+      </div>
+
+      <div class="movie-grid">
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/shutter.jpg" data-title="SHUTTER ISLAND (2010)" aria-label="View Shutter Island poster">
+            <img src="assets/shutter.jpg" alt="Shutter Island theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">01 · SCORSESE</span>
+          </button>
+          <div class="movie-info">
+            <h3>Shutter Island</h3>
+            <p class="movie-year">2010 · MYSTERY / THRILLER</p>
+            <p class="movie-note">Rain-soaked paranoia and a twist that reframes every frame.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/inception.jpg" data-title="INCEPTION (2010)" aria-label="View Inception poster">
+            <img src="assets/inception.jpg" alt="Inception theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">02 · NOLAN</span>
+          </button>
+          <div class="movie-info">
+            <h3>Inception</h3>
+            <p class="movie-year">2010 · SCI-FI / HEIST</p>
+            <p class="movie-note">Layered dream architecture, clockwork pacing and Zimmer's score.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/phoenix.jpg" data-title="HARRY POTTER AND THE ORDER OF THE PHOENIX (2007)" aria-label="View Harry Potter and the Order of the Phoenix poster">
+            <img src="assets/phoenix.jpg" alt="Harry Potter and the Order of the Phoenix theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">03 · YATES</span>
+          </button>
+          <div class="movie-info">
+            <h3>Order of the Phoenix</h3>
+            <p class="movie-year">2007 · FANTASY / ADVENTURE</p>
+            <p class="movie-note">Darker stakes at Hogwarts, Dumbledore's Army and the Ministry duel.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/se7en.jpg" data-title="SE7EN (1995)" aria-label="View Se7en poster">
+            <img src="assets/se7en.jpg" alt="Se7en theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">04 · FINCHER</span>
+          </button>
+          <div class="movie-info">
+            <h3>Se7en</h3>
+            <p class="movie-year">1995 · NEO-NOIR / THRILLER</p>
+            <p class="movie-note">Gritty noir tension, relentless rain and an unforgettable ending.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/shawshank.jpg" data-title="THE SHAWSHANK REDEMPTION (1994)" aria-label="View The Shawshank Redemption poster">
+            <img src="assets/shawshank.jpg" alt="The Shawshank Redemption theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">05 · DARABONT</span>
+          </button>
+          <div class="movie-info">
+            <h3>The Shawshank Redemption</h3>
+            <p class="movie-year">1994 · DRAMA</p>
+            <p class="movie-note">Quiet patience, enduring friendship and hope behind stone walls.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/lotr.jpg" data-title="THE LORD OF THE RINGS: THE RETURN OF THE KING (2003)" aria-label="View The Return of the King poster">
+            <img src="assets/lotr.jpg" alt="The Lord of the Rings: The Return of the King theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">06 · JACKSON</span>
+          </button>
+          <div class="movie-info">
+            <h3>The Return of the King</h3>
+            <p class="movie-year">2003 · EPIC / FANTASY</p>
+            <p class="movie-note">Massive scale, the charge of the Rohirrim and a earned finale.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/city-of-god.jpg" data-title="CITY OF GOD (2002)" aria-label="View City of God poster">
+            <img src="assets/city-of-god.jpg" alt="City of God theatrical poster" loading="lazy" draggable="false">
+            <span class="movie-tag">07 · MEIRELLES</span>
+          </button>
+          <div class="movie-info">
+            <h3>City of God</h3>
+            <p class="movie-year">2002 · CRIME / DRAMA</p>
+            <p class="movie-note">Razor-sharp editing, raw energy and a camera right in the street.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/slumdog.jpg" data-title="SLUMDOG MILLIONAIRE (2008)" aria-label="View Slumdog Millionaire poster">
+            <img src="assets/slumdog.jpg" alt="Slumdog Millionaire poster" loading="lazy" draggable="false">
+            <span class="movie-tag">08 · BOYLE</span>
+          </button>
+          <div class="movie-info">
+            <h3>Slumdog Millionaire</h3>
+            <p class="movie-year">2008 · DRAMA / ROMANCE</p>
+            <p class="movie-note">Fast-cut storytelling, A.R. Rahman's music and every memory linking up.</p>
+          </div>
+        </article>
+
+        <article class="movie-card reveal visible">
+          <button type="button" class="movie-poster" data-poster="assets/monpura.jpg" data-title="MONPURA (2009)" aria-label="View Monpura poster">
+            <img src="assets/monpura.jpg" alt="Monpura poster" loading="lazy" draggable="false">
+            <span class="movie-tag">09 · SELIM</span>
+          </button>
+          <div class="movie-info">
+            <h3>Monpura</h3>
+            <p class="movie-year">2009 · BENGALI FOLK DRAMA</p>
+            <p class="movie-note">River-island folklore, soulful songs and classic Bengali cinema.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="gallery-footnote">CURATED FAVOURITES · TAP ANY POSTER TO VIEW FULL ARTWORK</p>
+    </section>
+
     <section class="closing" id="contact">
       <div class="closing-bg"><img src="assets/opening-landscape.jpg" alt="" loading="lazy" draggable="false"></div>
       <div class="closing-overlay"></div>
@@ -251,19 +380,19 @@
     <span class="copyright">© 2026 ERAM</span>
   </footer>
 
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photograph">
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image">
     <button type="button" class="lightbox-close" aria-label="Close image">×</button>
-    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photograph">‹</button>
+    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">‹</button>
     <figure class="lightbox-stage">
-      <img src="" alt="Expanded photograph">
+      <img src="" alt="Expanded image">
       <figcaption class="lightbox-caption">
         <span class="lightbox-counter">01 / 06</span>
         <span class="lightbox-title"></span>
       </figcaption>
     </figure>
-    <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photograph">›</button>
+    <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">›</button>
   </div>
 
-  <script src="script.js?v=20261201-3"></script>
+  <script src="script.js?v=20261202-2"></script>
 </body>
 </html>
