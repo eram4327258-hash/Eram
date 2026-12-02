@@ -34,13 +34,13 @@ button{font:inherit}
 .hero-inner{position:relative;z-index:2;max-width:1180px;height:100%;margin:auto;padding:145px 7vw 100px 10vw;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
 .hero-copy{max-width:720px;will-change:transform,opacity}
 
-.eyebrow,.section-kicker,.hero-bottom,.portrait-index,.photo-meta,.gallery-footnote,.story-content>span,footer p,footer .socials,.copyright{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.13em}
+.eyebrow,.section-kicker,.hero-bottom,.portrait-index,.photo-meta,.gallery-footnote,.story-content>span,.movie-tag,.movie-year,footer p,footer .socials,.copyright{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.13em}
 .eyebrow{display:flex;align-items:center;gap:10px}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:#c1dc99;box-shadow:0 0 14px #c1dc99;animation:pulseDot 2.8s ease-in-out infinite}
 
 .hero h1{font-size:clamp(76px,12.5vw,160px);line-height:.84;letter-spacing:-.065em;margin:32px 0 26px;font-weight:600}
 .hero h1 em{color:#b6d28b;font-style:italic}
-.hero h1 em,.intro h2 em,.gallery-heading h2 em,.story-content h2 em,.detail-copy h2 em,.interests-head h2 em,.play-head h2 em,.closing h2 em{font-family:"Playfair Display",serif;font-weight:500}
+.hero h1 em,.intro h2 em,.gallery-heading h2 em,.story-content h2 em,.detail-copy h2 em,.interests-head h2 em,.play-head h2 em,.movies-head h2 em,.closing h2 em{font-family:"Playfair Display",serif;font-weight:500}
 .hero-intro{max-width:490px;line-height:1.8;font-size:15px;color:#e2e9df}
 .hero-actions{display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap}
 
@@ -63,7 +63,7 @@ button{font:inherit}
 .intro{background:#c4c8b2;color:#263128;position:relative}
 .intro .section-kicker{color:#596a56}
 .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;margin-top:32px;align-items:start}
-.intro h2,.gallery-heading h2,.detail-copy h2,.interests-head h2,.play-head h2{font-size:clamp(42px,5.2vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:500;margin:0}
+.intro h2,.gallery-heading h2,.detail-copy h2,.interests-head h2,.play-head h2,.movies-head h2{font-size:clamp(42px,5.2vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:500;margin:0}
 .intro h2 em,.gallery-heading h2 em,.detail-copy h2 em,.interests-head h2 em,.play-head h2 em{color:#708d5c}
 .intro-text{max-width:440px;padding-top:6px}
 .intro-text p,.detail-copy p,.interests-head p,.play-head p{font-size:15px;line-height:1.85;color:#465449}
@@ -190,6 +190,27 @@ button{font:inherit}
 .hud-btn{background:none;border:0;border-bottom:1px solid #6c7b6e;padding:0 0 4px;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#f3f1ea;cursor:pointer;transition:color .2s,border-color .2s,transform .2s}
 .hud-btn:hover{color:#f4c430;border-color:#f4c430;transform:translateY(-1px)}
 
+.movies-section{background:#29352d;color:#e7e4d8;border-top:1px solid #3c4c40}
+.movies-section .section-kicker{color:#b5c0a5}
+.movies-section .section-kicker span{color:#c49b68}
+.movies-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:52px;gap:24px}
+.movies-head h2{margin-top:22px}
+.movies-head h2 em{color:#b6d28b}
+.movies-head>p{max-width:320px;color:#c0c5b8;font-size:13px;line-height:1.8;margin:0 0 5px}
+
+.movie-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.movie-card{display:flex;flex-direction:column;background:#212c24;border:1px solid rgba(232,228,215,.12);transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s ease}
+.movie-card:hover{transform:translateY(-4px);border-color:rgba(182,210,139,.48)}
+.movie-poster{position:relative;padding:0;border:0;aspect-ratio:2/3;width:100%;overflow:hidden;background:#161e18;cursor:pointer;text-align:left;display:block}
+.movie-poster img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92);transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.movie-poster:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(14,21,16,.84));pointer-events:none}
+.movie-card:hover .movie-poster img{transform:scale(1.03);filter:saturate(1.04)}
+.movie-tag{position:absolute;z-index:2;left:13px;bottom:12px;color:#e8e4d7;font-size:9px;opacity:.92}
+.movie-info{padding:16px 18px 20px}
+.movie-info h3{margin:0 0 5px;font:500 20px/1.2 "Playfair Display",serif;color:#f1eee4}
+.movie-year{margin:0 0 9px;color:#b6d28b;font-size:9px}
+.movie-note{margin:0;font-size:13px;line-height:1.65;color:#bfc6b8}
+
 .closing{min-height:600px;height:clamp(580px,76vh,700px);position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;background:#26362c}
 .closing-bg,.closing-overlay{position:absolute;inset:0}
 .closing-bg img{filter:saturate(.85)}
@@ -242,4 +263,27 @@ footer .socials a:hover{color:#d7dfc4;transform:translateY(-1px)}
   .nav-contact,.sound-toggle{align-self:flex-start}
   .hero{min-height:820px;height:auto;max-height:none}
   .hero-inner{padding:145px 8vw 100px}
-  .hero h1{fo
+  .hero h1{font-size:clamp(68px,18vw,112px)}
+  .hero-bottom{flex-direction:column;gap:6px;align-items:flex-start}
+  .section-pad{padding:88px 6vw}
+  .intro-grid{grid-template-columns:1fr;gap:36px}
+  .gallery-heading,.interests-head,.play-head,.movies-head{flex-direction:column;align-items:flex-start}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px 220px}
+  .card-river{grid-column:1;grid-row:1/3}
+  .card-boat{grid-column:2;grid-row:1}
+  .card-lily{grid-column:2;grid-row:2/4}
+  .card-leaves{grid-column:1;grid-row:3}
+  .card-mountain{grid-column:1;grid-row:4}
+  .card-monkeys{grid-column:2;grid-row:4}
+  .details-strip{grid-template-columns:1fr}
+  .detail-image{min-height:340px}
+  .detail-copy{padding:64px 6vw}
+  .interest-row{grid-template-columns:46px 1fr 24px;gap:12px}
+  .interest-row p{grid-column:2}
+  .play-deck{min-height:300px;aspect-ratio:4/3;box-shadow:6px 6px 0 #f4c430,0 18px 45px #060a07a8}
+  .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .movie-info{padding:12px 13px 15px}
+  .movie-info h3{font-size:17px}
+  .movie-note{font-size:12px}
+  footer{flex-direction:column;align-items:flex-start;gap:14px}
+}
