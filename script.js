@@ -1,6 +1,39 @@
 (() => {
   document.documentElement.classList.add("js");
+  const root = document.documentElement;
+  const introScreen = document.getElementById("intro-screen");
+  const introEnter = document.getElementById("intro-enter");
+  const introSkip = document.getElementById("intro-skip");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function leaveIntro() {
+    if (!introScreen || !root.classList.contains("intro-active")) return;
+    root.classList.add("intro-leaving");
+    root.classList.remove("intro-active");
+    try { sessionStorage.setItem("eram-intro-seen", "1"); } catch (_) {}
+    window.setTimeout(() => {
+      root.classList.remove("intro-leaving");
+      if (introScreen) introScreen.setAttribute("aria-hidden", "true");
+    }, 950);
+  }
+
+  if (introScreen) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("eram-intro-seen") === "1"; } catch (_) {}
+    if (!seen && !reduceMotion) {
+      root.classList.add("intro-active");
+      introScreen.setAttribute("aria-hidden", "false");
+      if (introEnter) introEnter.addEventListener("click", leaveIntro);
+      if (introSkip) introSkip.addEventListener("click", leaveIntro);
+      introScreen.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" || event.key === "Enter") leaveIntro();
+      });
+    } else {
+      introScreen.setAttribute("aria-hidden", "true");
+      try { sessionStorage.setItem("eram-intro-seen", "1"); } catch (_) {}
+    }
+  }
+
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let audioCtx = null;
   let soundEnabled = true;
@@ -209,14 +242,13 @@
 
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
   if ("IntersectionObserver" in window && !reduceMotion) {
-    revealItems.forEach((el) => el.classList.remove("visible"));
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("visible");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -42px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -44px 0px" });
     revealItems.forEach((el) => revealObserver.observe(el));
   } else {
     revealItems.forEach((el) => el.classList.add("visible"));
@@ -334,6 +366,25 @@
         sfx.nav();
         showItemAt(currentItemIndex - 1);
       }
+    });
+  }
+
+  const tiltCards = Array.from(document.querySelectorAll(".photo-card"));
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotion) {
+    tiltCards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--tilt-x", `${(x - .5) * 2.2}deg`);
+        card.style.setProperty("--tilt-y", `${(.5 - y) * 2.2}deg`);
+        card.style.setProperty("--spot-x", `${x * 100}%`);
+        card.style.setProperty("--spot-y", `${y * 100}%`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
     });
   }
 
@@ -464,3 +515,4 @@
     });
   }
 })();
+                                            
