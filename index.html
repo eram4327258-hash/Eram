@@ -9,29 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203-3">
+  <link rel="stylesheet" href="styles.css?v=20261203-1">
 </head>
 <body>
-
-  <div class="intro-screen" id="intro-screen" aria-label="Welcome to Eram's website">
-    <div class="intro-screen-grain" aria-hidden="true"></div>
-    <div class="intro-orbit intro-orbit-one" aria-hidden="true"></div>
-    <div class="intro-orbit intro-orbit-two" aria-hidden="true"></div>
-    <div class="intro-screen-content">
-      <p class="intro-overline"><span></span> A PERSONAL VISUAL JOURNAL</p>
-      <div class="intro-name-wrap">
-        <h1 class="intro-name">ERAM<span>.</span></h1>
-        <div class="intro-name-line" aria-hidden="true"></div>
-      </div>
-      <p class="intro-subtitle">A little world of moments, places &amp; things I love.</p>
-      <button class="intro-enter" id="intro-enter" type="button">
-        <span>ENTER EXPERIENCE</span><b aria-hidden="true">↗</b>
-      </button>
-      <button class="intro-skip" id="intro-skip" type="button">SKIP INTRO</button>
-    </div>
-    <div class="intro-screen-footer"><span>RAJSHAHI, BANGLADESH</span><span>EST. CURIOUS</span></div>
-  </div>
-
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
@@ -56,7 +36,7 @@
       <div class="hero-bg" role="img" aria-label="Sunlight filtering through green leaves"></div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal visible">
           <p class="eyebrow light"><i></i> A PERSONAL VISUAL JOURNAL</p>
           <h1>Hey, I'm<br><em>Eram.</em></h1>
           <p class="hero-intro">I collect moments, chase good light, get lost in games, maths, music and the occasional spontaneous plan.</p>
@@ -74,10 +54,10 @@
     </section>
 
     <section class="intro section-pad" id="about">
-      <div class="section-kicker reveal"><span>01</span> / A QUICK INTRO</div>
+      <div class="section-kicker reveal visible"><span>01</span> / A QUICK INTRO</div>
       <div class="intro-grid">
-        <h2 class="reveal">Not just one<br>kind of <em>person.</em></h2>
-        <div class="intro-text reveal" data-delay="120">
+        <h2 class="reveal visible">Not just one<br>kind of <em>person.</em></h2>
+        <div class="intro-text reveal visible" data-delay="120">
           <div class="about-portrait">
             <img src="assets/portrait.jpg" alt="Portrait of Eram Eshmam Ahmed" draggable="false">
             <span><b>ERAM ESHMAM AHMED</b><small>Class XI · RAJCPSC</small></span>
@@ -90,7 +70,7 @@
     </section>
 
     <section class="gallery-section section-pad" id="gallery">
-      <div class="gallery-heading reveal">
+      <div class="gallery-heading reveal visible">
         <div>
           <div class="section-kicker"><span>02</span> / THROUGH MY LENS</div>
           <h2>Little pieces<br>of <em>everywhere.</em></h2>
@@ -98,38 +78,38 @@
         <p>A few frames from days out, quiet corners and places that made me stop for a second.</p>
       </div>
       <div class="mosaic">
-        <button type="button" class="photo-card card-river reveal" data-full="assets/riverbank.jpg" aria-label="View riverbank photograph">
+        <button type="button" class="photo-card card-river reveal visible" data-full="assets/riverbank.jpg" aria-label="View riverbank photograph">
           <img src="assets/riverbank.jpg" alt="Green hillside above a rocky river" loading="lazy" draggable="false">
           <span class="photo-meta">01 <b>RIVERBANK</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-boat reveal" data-full="assets/boat-journey.jpg" aria-label="View boat journey photograph">
+        <button type="button" class="photo-card card-boat reveal visible" data-full="assets/boat-journey.jpg" aria-label="View boat journey photograph">
           <img src="assets/boat-journey.jpg" alt="View from a wooden boat on turquoise water" loading="lazy" draggable="false">
           <span class="photo-meta">02 <b>ON THE WATER</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-lily reveal" data-full="assets/lily-pond.jpg" aria-label="View lily pond photograph">
+        <button type="button" class="photo-card card-lily reveal visible" data-full="assets/lily-pond.jpg" aria-label="View lily pond photograph">
           <img src="assets/lily-pond.jpg" alt="Pink water lily in a pond" loading="lazy" draggable="false">
           <span class="photo-meta">03 <b>QUIET WATERS</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-leaves reveal" data-full="assets/backlit-leaves.jpg" aria-label="View backlit leaves photograph">
+        <button type="button" class="photo-card card-leaves reveal visible" data-full="assets/backlit-leaves.jpg" aria-label="View backlit leaves photograph">
           <img src="assets/backlit-leaves.jpg" alt="Sunlight shining through leaves" loading="lazy" draggable="false">
           <span class="photo-meta">04 <b>CHASING LIGHT</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-mountain reveal" data-full="assets/mountain-dusk.jpg" aria-label="View mountain dusk photograph">
+        <button type="button" class="photo-card card-mountain reveal visible" data-full="assets/mountain-dusk.jpg" aria-label="View mountain dusk photograph">
           <img src="assets/mountain-dusk.jpg" alt="Layered hills at dusk" loading="lazy" draggable="false">
           <span class="photo-meta">05 <b>LAST LIGHT</b><i>↗</i></span>
         </button>
-        <button type="button" class="photo-card card-monkeys reveal" data-full="assets/monkeys-in-trees.jpg" aria-label="View monkeys in trees photograph">
+        <button type="button" class="photo-card card-monkeys reveal visible" data-full="assets/monkeys-in-trees.jpg" aria-label="View monkeys in trees photograph">
           <img src="assets/monkeys-in-trees.jpg" alt="Monkeys among sunlit branches" loading="lazy" draggable="false">
           <span class="photo-meta">06 <b>UNEXPECTED COMPANY</b><i>↗</i></span>
         </button>
       </div>
-      <p class="gallery-footnote">ALL PHOTOGRAPHS SHOT BY ERAM · TAP ANY FRAME TO EXPAND · SWIPE OR USE ← →</p>
+      <p class="gallery-footnote">ALL PHOTOGRAPHS SHOT BY ERAM · TAP ANY FRAME TO EXPAND · ← → TO CYCLE IN VIEWER</p>
     </section>
 
     <section class="story-banner" data-parallax>
       <img src="assets/sand-boats.jpg" alt="Workers and wooden boats along the river" loading="lazy" draggable="false">
       <div class="story-overlay"></div>
-      <div class="story-content reveal">
+      <div class="story-content reveal visible">
         <span>THE WORLD KEEPS MOVING</span>
         <h2>Stories happen<br>in the <em>in-between.</em></h2>
         <p>People, places, passing moments. That's what keeps me reaching for the camera.</p>
@@ -140,7 +120,7 @@
       <div class="detail-image">
         <img src="assets/boat-workers.jpg" alt="A moment from the river" loading="lazy" draggable="false">
       </div>
-      <div class="detail-copy reveal">
+      <div class="detail-copy reveal visible">
         <div class="section-kicker"><span>03</span> / OUT THERE</div>
         <h2>More than<br>a <em>viewfinder.</em></h2>
         <p>I'm drawn to the little details — the colour of the water, the rhythm of a place, the people who give it character.</p>
@@ -148,43 +128,43 @@
     </section>
 
     <section class="interests section-pad" id="interests">
-      <div class="section-kicker reveal"><span>04</span> / OFF-CAMERA</div>
-      <div class="interests-head reveal">
+      <div class="section-kicker reveal visible"><span>04</span> / OFF-CAMERA</div>
+      <div class="interests-head reveal visible">
         <h2>Other tabs<br>always <em>open.</em></h2>
         <p>My interests don't fit into one category. That's kind of the point.</p>
       </div>
       <div class="interest-list">
-        <a class="interest-row reveal" href="#play">
+        <a class="interest-row reveal visible" href="#play">
           <span>01</span>
           <h3>Gaming</h3>
           <p>Worlds to explore, stories to get lost in — try my saw-blade run below.</p>
           <b>↓</b>
         </a>
-        <div class="interest-row reveal">
+        <div class="interest-row reveal visible">
           <span>02</span>
           <h3>Mathematics</h3>
           <p>Patterns, puzzles and the satisfaction of a solution.</p>
           <b>·</b>
         </div>
-        <div class="interest-row reveal">
+        <div class="interest-row reveal visible">
           <span>03</span>
           <h3>Music</h3>
           <p>A soundtrack for pretty much everything.</p>
           <b>·</b>
         </div>
-        <div class="interest-row reveal">
+        <div class="interest-row reveal visible">
           <span>04</span>
           <h3>Football</h3>
           <p>Pitch time, quick footwork, reading the game and playing hard.</p>
           <b>·</b>
         </div>
-        <a class="interest-row reveal" href="#movies">
+        <a class="interest-row reveal visible" href="#movies">
           <span>05</span>
           <h3>Cinema</h3>
           <p>Stories, atmosphere and frames that stick after the credits.</p>
           <b>↓</b>
         </a>
-        <div class="interest-row reveal">
+        <div class="interest-row reveal visible">
           <span>06</span>
           <h3>Good company</h3>
           <p>Hanging out, spontaneous plans, real life.</p>
@@ -195,13 +175,13 @@
 
     <section class="play-section section-pad" id="play">
       <div class="play-stripe" aria-hidden="true"></div>
-      <div class="section-kicker reveal"><span>05</span> / ARCADE LAB</div>
-      <div class="play-head reveal">
+      <div class="section-kicker reveal visible"><span>05</span> / ARCADE LAB</div>
+      <div class="play-head reveal visible">
         <h2>Dodge the <em>blades,</em><br>beat the clock.</h2>
         <p>A stark black-and-white survival build I made in Construct 3. Move with arrow keys, watch the saw blades, and stay alive as long as you can.</p>
       </div>
 
-      <figure class="play-rig reveal" id="play-rig">
+      <figure class="play-rig reveal visible" id="play-rig">
         <div class="play-deck" id="game-stage">
           <span class="reg-mark tl" aria-hidden="true">+</span>
           <span class="reg-mark tr" aria-hidden="true">+</span>
@@ -254,7 +234,7 @@
     </section>
 
     <section class="movies-section section-pad" id="movies">
-      <div class="movies-head reveal">
+      <div class="movies-head reveal visible">
         <div>
           <div class="section-kicker"><span>06</span> / ON SCREEN</div>
           <h2>Films that<br><em>stay</em> with me.</h2>
@@ -263,7 +243,7 @@
       </div>
 
       <div class="movie-grid">
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/shutter.jpg" data-title="SHUTTER ISLAND (2010)" aria-label="View Shutter Island poster">
             <img src="assets/shutter.jpg" alt="Shutter Island theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">01 · SCORSESE</span>
@@ -275,7 +255,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/inception.jpg" data-title="INCEPTION (2010)" aria-label="View Inception poster">
             <img src="assets/inception.jpg" alt="Inception theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">02 · NOLAN</span>
@@ -287,7 +267,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/phoenix.jpg" data-title="HARRY POTTER AND THE ORDER OF THE PHOENIX (2007)" aria-label="View Harry Potter and the Order of the Phoenix poster">
             <img src="assets/phoenix.jpg" alt="Harry Potter and the Order of the Phoenix theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">03 · YATES</span>
@@ -299,7 +279,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/se7en.jpg" data-title="SE7EN (1995)" aria-label="View Se7en poster">
             <img src="assets/se7en.jpg" alt="Se7en theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">04 · FINCHER</span>
@@ -311,7 +291,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/shawshank.jpg" data-title="THE SHAWSHANK REDEMPTION (1994)" aria-label="View The Shawshank Redemption poster">
             <img src="assets/shawshank.jpg" alt="The Shawshank Redemption theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">05 · DARABONT</span>
@@ -323,7 +303,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/lotr.jpg" data-title="THE LORD OF THE RINGS: THE RETURN OF THE KING (2003)" aria-label="View The Return of the King poster">
             <img src="assets/lotr.jpg" alt="The Lord of the Rings: The Return of the King theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">06 · JACKSON</span>
@@ -331,11 +311,11 @@
           <div class="movie-info">
             <h3>The Return of the King</h3>
             <p class="movie-year">2003 · EPIC / FANTASY</p>
-            <p class="movie-note">Massive scale, the charge of the Rohirrim and a earned finale.</p>
+            <p class="movie-note">Massive scale, the charge of the Rohirrim and an earned finale.</p>
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/city-of-god.jpg" data-title="CITY OF GOD (2002)" aria-label="View City of God poster">
             <img src="assets/city-of-god.jpg" alt="City of God theatrical poster" loading="lazy" draggable="false">
             <span class="movie-tag">07 · MEIRELLES</span>
@@ -347,7 +327,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/slumdog.jpg" data-title="SLUMDOG MILLIONAIRE (2008)" aria-label="View Slumdog Millionaire poster">
             <img src="assets/slumdog.jpg" alt="Slumdog Millionaire poster" loading="lazy" draggable="false">
             <span class="movie-tag">08 · BOYLE</span>
@@ -359,7 +339,7 @@
           </div>
         </article>
 
-        <article class="movie-card reveal">
+        <article class="movie-card reveal visible">
           <button type="button" class="movie-poster" data-poster="assets/monpura.jpg" data-title="MONPURA (2009)" aria-label="View Monpura poster">
             <img src="assets/monpura.jpg" alt="Monpura poster" loading="lazy" draggable="false">
             <span class="movie-tag">09 · SELIM</span>
@@ -378,7 +358,7 @@
     <section class="closing" id="contact">
       <div class="closing-bg"><img src="assets/opening-landscape.jpg" alt="" loading="lazy" draggable="false"></div>
       <div class="closing-overlay"></div>
-      <div class="closing-content reveal">
+      <div class="closing-content reveal visible">
         <p class="eyebrow light"><i></i> THAT'S A LITTLE ABOUT ME</p>
         <h2>Let's make<br><em>something</em><br>happen.</h2>
         <p>Got a project, an idea, or just want to talk? Hit me up on Instagram or check out my repos on GitHub.</p>
@@ -413,6 +393,6 @@
     <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">›</button>
   </div>
 
-  <script src="script.js?v=20261203-3"></script>
+  <script src="script.js?v=20261203-1"></script>
 </body>
 </html>
