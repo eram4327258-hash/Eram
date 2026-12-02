@@ -11,5 +11,6 @@ For the most reliable preview, run a local static server from this folder:
 Then open http://localhost:8000
 
 NOTES
+The opening screen appears once per browser session and includes an Enter and Skip option.
 Do not rename the image files or move the game folder.
 The site uses Google Fonts when online and falls back to system fonts if unavailable.
